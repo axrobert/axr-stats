@@ -9,7 +9,7 @@ Prévia experimental de **@axrobert**, sem alteração no perfil público.
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/atlas-dark-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/atlas-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/atlas-dark.svg">
-  <img src="assets/atlas-light.svg" width="620" alt="AXR atlas: public GitHub data">
+  <img src="assets/atlas-light.svg" width="100%" alt="AXR atlas: public GitHub data">
 </picture>
 </p>
 
@@ -20,7 +20,7 @@ Prévia experimental de **@axrobert**, sem alteração no perfil público.
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/activity-dark-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/activity-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="620" alt="AXR activity: public GitHub data">
+  <img src="assets/activity-light.svg" width="100%" alt="AXR activity: public GitHub data">
 </picture>
 </p>
 
@@ -31,14 +31,14 @@ Prévia experimental de **@axrobert**, sem alteração no perfil público.
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/terrain-dark-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/terrain-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/terrain-dark.svg">
-  <img src="assets/terrain-light.svg" width="620" alt="AXR terrain: public GitHub data">
+  <img src="assets/terrain-light.svg" width="100%" alt="AXR terrain: public GitHub data">
 </picture>
 </p>
 
 [Escuro animado](assets/terrain-dark.svg) · [Claro animado](assets/terrain-light.svg) · [Estático escuro](assets/terrain-dark-static.svg) · [Estático claro](assets/terrain-light-static.svg)
 
-## Próximo componente
+## Próxima revisão visual
 
-Identity Engine: montagem procedural do avatar público, tipografia e versões sem movimento. A galeria será atualizada pelo pipeline isolado quando a nova versão passar pelos testes.
+Identity Engine: montagem procedural do avatar público, tipografia e versões sem movimento. A largura dos SVGs foi ajustada para preencher a área disponível do README. A composição integrada está em desenvolvimento.
 
 [PR de desenvolvimento #27](https://github.com/axrobert/axr-stats/pull/27) · [Execuções](https://github.com/axrobert/axr-stats/actions)
