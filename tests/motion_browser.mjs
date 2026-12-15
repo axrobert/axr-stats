@@ -11,14 +11,16 @@ try {
         const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion });
         await page.goto("http://127.0.0.1:8766/preview.html");
         const images = page.locator("picture img");
-        assert.equal(await images.count(), 4);
+        assert.equal(await images.count(), 5);
         await page.waitForFunction(() => Array.from(document.images).every(i => i.complete && i.naturalWidth === 620));
-        for (const [index, name] of ["identity", "atlas", "activity", "terrain"].entries()) {
+        for (const [index, name] of ["composition", "identity", "atlas", "activity", "terrain"].entries()) {
           const image = images.nth(index);
           const expected = name + "-" + colorScheme + (reducedMotion === "reduce" ? "-static" : "") + ".svg";
           assert.ok((await image.evaluate(i => i.currentSrc)).endsWith(expected));
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        const geometry = await images.first().evaluate(i => ({ image: i.getBoundingClientRect().width, main: document.querySelector("main").getBoundingClientRect().width }));
+        assert.ok(Math.abs(geometry.image - geometry.main) < 2, JSON.stringify(geometry));
         await page.screenshot({ path: "motion-screenshots/" + colorScheme + "-" + reducedMotion + "-" + width + ".png", fullPage: true });
         await page.close();
       }

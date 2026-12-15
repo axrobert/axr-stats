@@ -283,26 +283,26 @@ def validate(svg):
             raise ValueError("Executable or linked SVG attribute")
 
 
-def preview_html(include_terrain=False, include_identity=False):
+def preview_html(include_terrain=False, include_identity=False, include_composition=False):
     pictures = []
-    for card in (("identity",) if include_identity else ()) + (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
+    for card in (("composition",) if include_composition else ()) + (("identity",) if include_identity else ()) + (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
         pictures.append(f'''<picture>
 <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{card}-dark-static.svg">
 <source media="(prefers-reduced-motion: reduce)" srcset="{card}-light-static.svg">
 <source media="(prefers-color-scheme: dark)" srcset="{card}-dark.svg">
-<img src="{card}-light.svg" alt="AXR {card}, public GitHub data" width="620">
+<img src="{card}-light.svg" alt="AXR {card}, public GitHub data" width="100%">
 </picture>''')
     return '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AXR Motion preview</title><style>
 :root{color-scheme:light dark}body{margin:0;padding:20px 12px;font:16px system-ui;background:Canvas;color:CanvasText}
-main{max-width:620px;margin:auto}img{display:block;width:100%;height:auto;margin:14px 0}p{font-size:14px}
+main{max-width:920px;margin:auto}img{display:block;width:100%;height:auto;margin:14px 0}p{font-size:14px}
 </style></head><body><main><h1>AXR Motion / preview</h1>
 <p>Preview only. Public GitHub inventory and observed public events; not live streaming.</p>
 ''' + "\n".join(pictures) + "</main></body></html>"
 
 
-def generate(s, calendar=None, identity_enabled=False):
+def generate(s, calendar=None, identity_enabled=False, composition_enabled=False):
     output = {}
     for theme in PALETTES:
         for name, renderer in (("atlas", atlas), ("activity", activity)):
@@ -327,7 +327,17 @@ def generate(s, calendar=None, identity_enabled=False):
                 svg = identity(s["login"], theme, animated)
                 validate(svg)
                 output[name] = svg
-    output["preview.html"] = preview_html(calendar is not None, identity_enabled)
+    if composition_enabled:
+        if calendar is None:
+            raise ValueError("Composition requires public commit terrain")
+        from motion_composition import composition
+        for theme in PALETTES:
+            for animated in (True, False):
+                name = f"composition-{theme}" + ("" if animated else "-static") + ".svg"
+                svg = composition(s, calendar, theme, animated)
+                validate(svg)
+                output[name] = svg
+    output["preview.html"] = preview_html(calendar is not None, identity_enabled, composition_enabled)
     return output
 
 
@@ -348,6 +358,7 @@ def main():
     parser.add_argument("--fixture", type=Path, help="Offline illustrative data; visibly marked DEMO")
     parser.add_argument("--commit-terrain", action="store_true", help="Add public-only GraphQL commit terrain (requires token in live mode)")
     parser.add_argument("--identity", action="store_true", help="Add procedural typographic identity")
+    parser.add_argument("--composition", action="store_true", help="Add compact integrated profile composition")
     args = parser.parse_args()
     try:
         login = checked_login(args.login)
@@ -366,7 +377,7 @@ def main():
             from motion_calendar import fixture, parse_response, query_public_commits
             calendar = (parse_response(login, fixture(login), now, demo=True) if args.fixture
                         else query_public_commits(login, now, os.environ.get("GITHUB_TOKEN")))
-        files = generate(snapshot, calendar, args.identity)
+        files = generate(snapshot, calendar, args.identity, args.composition)
         publish(files, args.output)
     except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(1, "AXR Motion: generation failed (" + type(exc).__name__ + "); existing files not intentionally replaced.\n")
