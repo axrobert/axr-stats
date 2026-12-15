@@ -1,44 +1,62 @@
-# AXR Motion — laboratório visual
+# AXR Motion — Visual Lab
 
-Prévia experimental de **@axrobert**, sem alteração no perfil público.
+Prévia de @axrobert, isolada do perfil oficial.
 
-**Snapshot v0.2 · 15 de dezembro de 2026 (UTC)** — dados públicos extraídos do [artefato validado da execução #49664732300](https://github.com/axrobert/axr-stats/actions/runs/49664732300). As imagens iniciais foram recompostas com as mesmas métricas e geometria dos SVGs desse artefato. Não são dados em streaming.
+**v0.3.1 · 2026-12-15 (UTC)** — composição e identidade extraídas com hashes verificados do [artefato aprovado](https://github.com/axrobert/axr-stats/actions/runs/49671034409). Os módulos independentes abaixo mantêm o snapshot inicial da v0.2, da mesma data. Não são dados em streaming.
 
-<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/composition-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/composition-light-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/composition-dark.svg">
+  <img src="assets/composition-light.svg" width="100%" alt="AXR composition">
+</picture>
+
+[Versão estática escura](assets/composition-dark-static.svg) · [Versão estática clara](assets/composition-light-static.svg)
+
+## Laboratório de componentes
+
+### Identity
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/identity-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/identity-light-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/identity-dark.svg">
+  <img src="assets/identity-light.svg" width="100%" alt="AXR identity">
+</picture>
+
+[Escuro](assets/identity-dark.svg) · [Claro](assets/identity-light.svg) · [Estático escuro](assets/identity-dark-static.svg) · [Estático claro](assets/identity-light-static.svg)
+
+### Atlas
+
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/atlas-dark-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/atlas-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/atlas-dark.svg">
-  <img src="assets/atlas-light.svg" width="100%" alt="AXR atlas: public GitHub data">
+  <img src="assets/atlas-light.svg" width="100%" alt="AXR atlas">
 </picture>
-</p>
 
-[Escuro animado](assets/atlas-dark.svg) · [Claro animado](assets/atlas-light.svg) · [Estático escuro](assets/atlas-dark-static.svg) · [Estático claro](assets/atlas-light-static.svg)
+[Escuro](assets/atlas-dark.svg) · [Claro](assets/atlas-light.svg) · [Estático escuro](assets/atlas-dark-static.svg) · [Estático claro](assets/atlas-light-static.svg)
 
-<p align="center">
+### Activity
+
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/activity-dark-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/activity-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="AXR activity: public GitHub data">
+  <img src="assets/activity-light.svg" width="100%" alt="AXR activity">
 </picture>
-</p>
 
-[Escuro animado](assets/activity-dark.svg) · [Claro animado](assets/activity-light.svg) · [Estático escuro](assets/activity-dark-static.svg) · [Estático claro](assets/activity-light-static.svg)
+[Escuro](assets/activity-dark.svg) · [Claro](assets/activity-light.svg) · [Estático escuro](assets/activity-dark-static.svg) · [Estático claro](assets/activity-light-static.svg)
 
-<p align="center">
+### Terrain
+
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/terrain-dark-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/terrain-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/terrain-dark.svg">
-  <img src="assets/terrain-light.svg" width="100%" alt="AXR terrain: public GitHub data">
+  <img src="assets/terrain-light.svg" width="100%" alt="AXR terrain">
 </picture>
-</p>
 
-[Escuro animado](assets/terrain-dark.svg) · [Claro animado](assets/terrain-light.svg) · [Estático escuro](assets/terrain-dark-static.svg) · [Estático claro](assets/terrain-light-static.svg)
+[Escuro](assets/terrain-dark.svg) · [Claro](assets/terrain-light.svg) · [Estático escuro](assets/terrain-dark-static.svg) · [Estático claro](assets/terrain-light-static.svg)
 
-## Próxima revisão visual
-
-Identity Engine: montagem procedural do avatar público, tipografia e versões sem movimento. A largura dos SVGs foi ajustada para preencher a área disponível do README. A composição integrada está em desenvolvimento.
-
-[PR de desenvolvimento #27](https://github.com/axrobert/axr-stats/pull/27) · [Execuções](https://github.com/axrobert/axr-stats/actions)
+[PR #27](https://github.com/axrobert/axr-stats/pull/27) · [Testes](https://github.com/axrobert/axr-stats/actions)

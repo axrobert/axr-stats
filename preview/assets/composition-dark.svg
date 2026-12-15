@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 475" width="620" height="475" role="img" aria-labelledby="title desc">
+<title id="title">AXR / Public development</title><desc id="desc">Public repository inventory and 84 days of public commit contributions; private activity excluded.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>
+<rect width="620" height="475" rx="0" fill="#08090b"/>
+<g fill="#f4f4f5">
+<text x="24" y="30" font-size="12" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">PUBLIC DEVELOPMENT</text>
+<text x="596" y="30" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">2026-12-15 UTC</text>
+<text x="24" y="89" font-size="50" font-weight="800" text-anchor="start" fill="#f4f4f5" class="mono">AXR</text>
+<text x="596" y="89" font-size="15" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">@axrobert</text>
+<path d="M24 109H596" stroke="#292b31" stroke-width="1"/>
+<text x="24" y="150" font-size="32" font-weight="700" text-anchor="start" fill="#f4f4f5">31</text>
+<text x="24" y="169" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">PUBLIC REPOS</text>
+<text x="225" y="150" font-size="32" font-weight="700" text-anchor="start" fill="#f4f4f5">52</text>
+<text x="225" y="169" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">PUBLIC COMMITS</text>
+<text x="426" y="150" font-size="32" font-weight="700" text-anchor="start" fill="#f4f4f5">5</text>
+<text x="426" y="169" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">ACTIVE DAYS</text>
+<text x="24" y="200" font-size="12" font-weight="700" text-anchor="start" fill="#f04b61" class="mono">COMMIT HISTORY</text>
+<text x="596" y="200" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">84 DAYS</text>
+<path d="M24 278H596" stroke="#292b31" stroke-width="1"/>
+<rect x="24.000" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="30.810" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="37.619" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="44.429" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="51.238" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="58.048" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="64.857" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="71.667" y="254.000" width="5.410" height="24.000" fill="#f04b61"><title>2026-09-30: 8 public commits</title></rect>
+<rect class="motion" x="71.667" y="254.000" width="5.410" height="24.000" fill="#f4f4f5" opacity="0"><animate attributeName="opacity" values="0;.7;0" begin="0.126s" dur=".5s" repeatCount="1"/></rect>
+<rect x="78.476" y="266.000" width="5.410" height="12.000" fill="#f04b61"><title>2026-10-01: 4 public commits</title></rect>
+<rect class="motion" x="78.476" y="266.000" width="5.410" height="12.000" fill="#f4f4f5" opacity="0"><animate attributeName="opacity" values="0;.7;0" begin="0.144s" dur=".5s" repeatCount="1"/></rect>
+<rect x="85.286" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="92.095" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="98.905" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="105.714" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="112.524" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="119.333" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="126.143" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="132.952" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="139.762" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="146.571" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="153.381" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="160.190" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="167.000" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="173.810" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="180.619" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="187.429" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="194.238" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="201.048" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="207.857" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="214.667" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="221.476" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="228.286" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="235.095" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="241.905" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="248.714" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="255.524" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="262.333" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="269.143" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="275.952" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="282.762" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="289.571" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="296.381" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="303.190" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="310.000" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="316.810" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="323.619" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="330.429" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="337.238" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="344.048" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="350.857" y="224.000" width="5.410" height="54.000" fill="#f04b61"><title>2026-11-10: 18 public commits</title></rect>
+<rect class="motion" x="350.857" y="224.000" width="5.410" height="54.000" fill="#f4f4f5" opacity="0"><animate attributeName="opacity" values="0;.7;0" begin="0.864s" dur=".5s" repeatCount="1"/></rect>
+<rect x="357.667" y="215.000" width="5.410" height="63.000" fill="#f04b61"><title>2026-11-11: 21 public commits</title></rect>
+<rect class="motion" x="357.667" y="215.000" width="5.410" height="63.000" fill="#f4f4f5" opacity="0"><animate attributeName="opacity" values="0;.7;0" begin="0.882s" dur=".5s" repeatCount="1"/></rect>
+<rect x="364.476" y="275.000" width="5.410" height="3.000" fill="#f04b61"><title>2026-11-12: 1 public commits</title></rect>
+<rect class="motion" x="364.476" y="275.000" width="5.410" height="3.000" fill="#f4f4f5" opacity="0"><animate attributeName="opacity" values="0;.7;0" begin="0.900s" dur=".5s" repeatCount="1"/></rect>
+<rect x="371.286" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="378.095" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="384.905" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="391.714" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="398.524" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="405.333" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="412.143" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="418.952" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="425.762" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="432.571" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="439.381" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="446.190" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="453.000" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="459.810" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="466.619" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="473.429" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="480.238" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="487.048" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="493.857" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="500.667" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="507.476" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="514.286" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="521.095" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="527.905" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="534.714" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="541.524" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="548.333" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="555.143" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="561.952" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="568.762" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="575.571" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="582.381" y="276" width="5.410" height="2" fill="#292b31"/>
+<rect x="589.190" y="276" width="5.410" height="2" fill="#292b31"/>
+<text x="24" y="295" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">09-23</text>
+<text x="596" y="295" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">12-15</text>
+<path d="M24 309H596" stroke="#292b31" stroke-width="1"/>
+<text x="24" y="330" font-size="12" font-weight="700" text-anchor="start" fill="#f04b61" class="mono">RECENT PUBLIC PROJECTS</text>
+<text x="24" y="353" font-size="15" font-weight="550" text-anchor="start" fill="#f4f4f5">axr-stats</text>
+<text x="596" y="353" font-size="12" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">2026-12-15</text>
+<text x="24" y="377" font-size="15" font-weight="550" text-anchor="start" fill="#f4f4f5">icons</text>
+<text x="596" y="377" font-size="12" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">2026-11-13</text>
+<text x="24" y="401" font-size="15" font-weight="550" text-anchor="start" fill="#f4f4f5">myteste</text>
+<text x="596" y="401" font-size="12" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">2026-09-22</text>
+<text x="24" y="425" font-size="15" font-weight="550" text-anchor="start" fill="#f4f4f5">polyglot-journey</text>
+<text x="596" y="425" font-size="12" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">2026-09-14</text>
+<path d="M24 437H596" stroke="#292b31" stroke-width="1"/>
+<text x="24" y="458" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">GitHub REST + GraphQL · public data only</text>
+<text x="596" y="458" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">UTC · 2026-12-15</text>
+</g></svg>
