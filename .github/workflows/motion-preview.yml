@@ -1,0 +1,61 @@
+name: AXR Motion — isolated preview
+on:
+  pull_request:
+    paths:
+      - 'src/motion.py'
+      - 'tests/test_motion.py'
+      - 'tests/motion_browser.mjs'
+      - 'examples/motion-fixture.json'
+      - '.github/workflows/motion-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Offline unit tests
+        run: python -m unittest discover -s tests -p 'test_motion.py' -v
+      - name: Generate deterministic fixture preview
+        run: python src/motion.py --login demo-user --fixture examples/motion-fixture.json --output motion-demo
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+      - name: Install pinned Chromium automation
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install chromium
+      - name: Browser smoke (both themes and reduced motion)
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory motion-demo >/tmp/axr-motion-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8766/preview.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/motion_browser.mjs
+      - name: Generate real public profile preview
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python src/motion.py --login axrobert --output motion-real
+      - name: Upload real preview (no profile mutation)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: axr-motion-real
+          path: motion-real/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload visual QA evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: axr-motion-demo-and-qa
+          path: |
+            motion-demo/
+            motion-screenshots/
+          retention-days: 7
+          if-no-files-found: warn

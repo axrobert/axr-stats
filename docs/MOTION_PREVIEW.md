@@ -1,0 +1,64 @@
+# AXR Motion v0.1 — experimental profile rendering
+
+An isolated experiment. It does **not** change the WakaTime generator, composite
+Action, rank artwork, production site, or profile README. The existing six-hour
+WakaTime workflow and its five image references are intentionally untouched.
+
+## What is implemented
+
+- **Repository Atlas**: public repository totals, non-forks, forks, and five
+  recently pushed active non-fork projects (the profile repository is excluded
+  from the five featured projects, not the totals). A finite traveling pulse
+  appears only for a project with an observed public PushEvent.
+- **Activity Spectrum**: observed public activity on owned public repositories
+  across 30 UTC dates. Bars reflect actual event counts; the overlay plays once
+  in chronological order. No synthetic activity, commit totals or dependencies.
+- Dark/light SVGs, static equivalents, and an HTML picture preview supporting
+  reduced motion. No scripts, external resources or manually drawn icon assets.
+- Standard-library Python, bounded REST requests, no redirects, explicit public
+  filtering, pagination, deduplication, escaping, XML checks and atomic file
+  replacement after rendering. Failed collection does not generate fake zeroes.
+
+The event feed contains at most 300 events and can be delayed by GitHub.
+It is not a complete contribution history. Push events are not commit counts.
+Activity for forks is counted only when it belongs to an owned public repo.
+We show *non-forks*, not a claim of original authorship. All dates use UTC.
+See [GitHub REST events](https://docs.github.com/en/rest/activity/events#list-public-events-for-a-user)
+and [public repositories](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user).
+The public inventory is a point-in-time snapshot; GitHub image proxy caching
+means future scheduled refreshes cannot be promised as real time.
+
+## Run locally
+
+Requires Python 3.11+; no new runtime dependencies.
+
+    python -m unittest discover -s tests -p 'test_motion.py' -v
+    python src/motion.py --login demo-user --fixture examples/motion-fixture.json --output motion-demo
+    python src/motion.py --login axrobert --output motion-real
+
+The fixture is fictional and explicitly marked DEMO. Real mode uses only
+public endpoints; optionally set GITHUB_TOKEN in the environment for
+authentication and never paste it into the CLI, output, or configuration.
+
+Open preview.html inside the generated directory. The isolated PR workflow
+builds both previews, checks responsive image selection and animation in
+Chromium, and uploads artifacts. It has read-only permissions and never
+publishes to the profile. Browser QA uses the fictional fixture; it cannot
+prove GitHub's image proxy will preserve every animation.
+
+## Before publishing
+
+1. Review the real-data artifact and the dark/light mobile screenshots.
+2. Verify the actual GitHub README image proxy renders SMIL and picture
+   selection; provide static image links if it does not.
+3. Decide on layout and portrait/identity art with the maintainer.
+4. Add a separate, least-privilege scheduled consumer workflow in the
+   profile repository, starting at 30–60 minutes, with validated outputs,
+   content comparison, a cache-busting policy and failure preservation.
+5. Preserve the five existing WakaTime references or adapt its validated
+   publisher in a separately reviewed change. Do not merge this experiment
+   into the live profile automatically.
+
+No scheduled publishing is enabled in this phase. A later GraphQL module may
+provide a contribution calendar; private contribution data stays opt-in and
+must never expose private names or metadata.
