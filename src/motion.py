@@ -283,9 +283,9 @@ def validate(svg):
             raise ValueError("Executable or linked SVG attribute")
 
 
-def preview_html(include_terrain=False):
+def preview_html(include_terrain=False, include_identity=False):
     pictures = []
-    for card in (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
+    for card in (("identity",) if include_identity else ()) + (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
         pictures.append(f'''<picture>
 <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{card}-dark-static.svg">
 <source media="(prefers-reduced-motion: reduce)" srcset="{card}-light-static.svg">
@@ -302,7 +302,7 @@ main{max-width:620px;margin:auto}img{display:block;width:100%;height:auto;margin
 ''' + "\n".join(pictures) + "</main></body></html>"
 
 
-def generate(s, calendar=None):
+def generate(s, calendar=None, identity_enabled=False):
     output = {}
     for theme in PALETTES:
         for name, renderer in (("atlas", atlas), ("activity", activity)):
@@ -319,7 +319,15 @@ def generate(s, calendar=None):
                 svg = terrain(calendar, theme, animated)
                 validate(svg)
                 output[name] = svg
-    output["preview.html"] = preview_html(calendar is not None)
+    if identity_enabled:
+        from motion_identity import identity
+        for theme in PALETTES:
+            for animated in (True, False):
+                name = f"identity-{theme}" + ("" if animated else "-static") + ".svg"
+                svg = identity(s["login"], theme, animated)
+                validate(svg)
+                output[name] = svg
+    output["preview.html"] = preview_html(calendar is not None, identity_enabled)
     return output
 
 
@@ -339,6 +347,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--fixture", type=Path, help="Offline illustrative data; visibly marked DEMO")
     parser.add_argument("--commit-terrain", action="store_true", help="Add public-only GraphQL commit terrain (requires token in live mode)")
+    parser.add_argument("--identity", action="store_true", help="Add procedural typographic identity")
     args = parser.parse_args()
     try:
         login = checked_login(args.login)
@@ -357,7 +366,7 @@ def main():
             from motion_calendar import fixture, parse_response, query_public_commits
             calendar = (parse_response(login, fixture(login), now, demo=True) if args.fixture
                         else query_public_commits(login, now, os.environ.get("GITHUB_TOKEN")))
-        files = generate(snapshot, calendar)
+        files = generate(snapshot, calendar, args.identity)
         publish(files, args.output)
     except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(1, "AXR Motion: generation failed (" + type(exc).__name__ + "); existing files not intentionally replaced.\n")

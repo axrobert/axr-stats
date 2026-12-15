@@ -11,9 +11,9 @@ try {
         const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion });
         await page.goto("http://127.0.0.1:8766/preview.html");
         const images = page.locator("picture img");
-        assert.equal(await images.count(), 3);
+        assert.equal(await images.count(), 4);
         await page.waitForFunction(() => Array.from(document.images).every(i => i.complete && i.naturalWidth === 620));
-        for (const [index, name] of ["atlas", "activity", "terrain"].entries()) {
+        for (const [index, name] of ["identity", "atlas", "activity", "terrain"].entries()) {
           const image = images.nth(index);
           const expected = name + "-" + colorScheme + (reducedMotion === "reduce" ? "-static" : "") + ".svg";
           assert.ok((await image.evaluate(i => i.currentSrc)).endsWith(expected));

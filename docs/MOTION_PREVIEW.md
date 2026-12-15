@@ -71,3 +71,7 @@ The live PR workflow uses only the read-only repository GITHUB_TOKEN and does
 not request a personal access token or private-repository scope. The fixture
 uses a fixed fictional 84-day series. A token with insufficient GraphQL access
 will fail the GraphQL step, but the earlier REST artifact remains available.
+
+## v0.3 — typographic identity experiment
+
+Use `--identity` to add four standalone SVGs. The AXR wordmark has finite scan-line and underline motion; other logins use their own text. Static variants retain the wordmark. Avatar sampling and automatic gallery synchronization are not implemented in this increment. The experimental gallery is on branch `preview/axr-motion`.
