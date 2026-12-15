@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'src/motion.py'
+      - 'src/motion_calendar.py'
+      - 'tests/test_motion_calendar.py'
       - 'tests/test_motion.py'
       - 'tests/motion_browser.mjs'
       - 'examples/motion-fixture.json'
@@ -20,9 +22,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Offline unit tests
-        run: python -m unittest discover -s tests -p 'test_motion.py' -v
+        run: python -m unittest discover -s tests -p 'test_motion*.py' -v
       - name: Generate deterministic fixture preview
-        run: python src/motion.py --login demo-user --fixture examples/motion-fixture.json --output motion-demo
+        run: python src/motion.py --login demo-user --fixture examples/motion-fixture.json --commit-terrain --output motion-demo
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
@@ -47,6 +49,17 @@ jobs:
         with:
           name: axr-motion-real
           path: motion-real/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Generate real GraphQL commit terrain and complete preview
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python src/motion.py --login axrobert --commit-terrain --output motion-real-graphql
+      - name: Upload GraphQL preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: axr-motion-real-graphql
+          path: motion-real-graphql/
           retention-days: 7
           if-no-files-found: error
       - name: Upload visual QA evidence

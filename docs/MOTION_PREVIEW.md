@@ -1,4 +1,4 @@
-# AXR Motion v0.1 — experimental profile rendering
+# AXR Motion v0.2 — experimental profile rendering
 
 An isolated experiment. It does **not** change the WakaTime generator, composite
 Action, rank artwork, production site, or profile README. The existing six-hour
@@ -13,6 +13,7 @@ WakaTime workflow and its five image references are intentionally untouched.
 - **Activity Spectrum**: observed public activity on owned public repositories
   across 30 UTC dates. Bars reflect actual event counts; the overlay plays once
   in chronological order. No synthetic activity, commit totals or dependencies.
+- **Commit Terrain** (opt-in CLI): 84 UTC dates of public commit contributions via GraphQL; daily step geometry, active days and daily peak. Contributions from private/internal repositories and restricted nodes are excluded; not all profile contributions. Four additional SVGs. No private aggregate calendar totals are used.
 - Dark/light SVGs, static equivalents, and an HTML picture preview supporting
   reduced motion. No scripts, external resources or manually drawn icon assets.
 - Standard-library Python, bounded REST requests, no redirects, explicit public
@@ -32,9 +33,10 @@ means future scheduled refreshes cannot be promised as real time.
 
 Requires Python 3.11+; no new runtime dependencies.
 
-    python -m unittest discover -s tests -p 'test_motion.py' -v
-    python src/motion.py --login demo-user --fixture examples/motion-fixture.json --output motion-demo
+    python -m unittest discover -s tests -p 'test_motion*.py' -v
+    python src/motion.py --login demo-user --fixture examples/motion-fixture.json --commit-terrain --output motion-demo
     python src/motion.py --login axrobert --output motion-real
+    python src/motion.py --login axrobert --commit-terrain --output motion-real-graphql
 
 The fixture is fictional and explicitly marked DEMO. Real mode uses only
 public endpoints; optionally set GITHUB_TOKEN in the environment for
@@ -59,6 +61,13 @@ prove GitHub's image proxy will preserve every animation.
    publisher in a separately reviewed change. Do not merge this experiment
    into the live profile automatically.
 
-No scheduled publishing is enabled in this phase. A later GraphQL module may
-provide a contribution calendar; private contribution data stays opt-in and
-must never expose private names or metadata.
+No scheduled publishing is enabled in this phase. GraphQL requires a token;
+REST preview remains usable independently. A failed GraphQL request, truncated
+repository grouping or incomplete public connection aborts the combined preview
+instead of inventing zero commits. The terrain is intentionally not GitHub's
+aggregate calendar, which may include anonymous private activity. See the
+[GraphQL contribution fields](https://docs.github.com/en/graphql/reference/users#createdcommitcontribution).
+The live PR workflow uses only the read-only repository GITHUB_TOKEN and does
+not request a personal access token or private-repository scope. The fixture
+uses a fixed fictional 84-day series. A token with insufficient GraphQL access
+will fail the GraphQL step, but the earlier REST artifact remains available.

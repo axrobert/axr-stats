@@ -11,10 +11,10 @@ try {
         const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion });
         await page.goto("http://127.0.0.1:8766/preview.html");
         const images = page.locator("picture img");
-        assert.equal(await images.count(), 2);
+        assert.equal(await images.count(), 3);
         await page.waitForFunction(() => Array.from(document.images).every(i => i.complete && i.naturalWidth === 620));
-        for (const name of ["atlas", "activity"]) {
-          const image = images.nth(name === "atlas" ? 0 : 1);
+        for (const [index, name] of ["atlas", "activity", "terrain"].entries()) {
+          const image = images.nth(index);
           const expected = name + "-" + colorScheme + (reducedMotion === "reduce" ? "-static" : "") + ".svg";
           assert.ok((await image.evaluate(i => i.currentSrc)).endsWith(expected));
         }
@@ -28,20 +28,36 @@ try {
   // overlay; static files must not contain animation elements at all.
   const page = await browser.newPage({ reducedMotion: "no-preference" });
   await page.goto("http://127.0.0.1:8766/activity-dark.svg");
-  const values = await page.evaluate(() => {
+  const values = await page.evaluate(async () => {
     const root = document.documentElement;
     root.pauseAnimations();
     const overlay = document.querySelector(".motion");
     if (!overlay) throw new Error("Fixture must have observed activity");
     const start = Number(overlay.querySelector("animate").getAttribute("begin").replace("s",""));
-    root.setCurrentTime(0);
-    const before = overlay.opacity.animVal;
-    root.setCurrentTime(start + 0.4);
-    const during = overlay.opacity.animVal;
-    root.setCurrentTime(4);
-    return [before, during, overlay.opacity.animVal];
+    const at = async (time) => {
+      root.setCurrentTime(time);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return Number(getComputedStyle(overlay).opacity);
+    };
+    return [await at(0), await at(start + 0.4), await at(4)];
   });
-  assert.ok(values[1] > values[0] && values[2] === 0, JSON.stringify(values));
+  assert.ok(values[0] < .01 && values[1] > .5 && values[2] < .01, JSON.stringify(values));
+  await page.goto("http://127.0.0.1:8766/terrain-dark.svg");
+  const terrainValues = await page.evaluate(async () => {
+    const root = document.documentElement;
+    root.pauseAnimations();
+    const overlay = document.querySelector(".motion");
+    const start = Number(overlay.querySelector("animate").getAttribute("begin").replace("s", ""));
+    const at = async (time) => {
+      root.setCurrentTime(time);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return Number(getComputedStyle(overlay).opacity);
+    };
+    return [await at(0), await at(start + .3), await at(4)];
+  });
+  assert.ok(terrainValues[0] < .01 && terrainValues[1] > .5 && terrainValues[2] < .01, JSON.stringify(terrainValues));
+  await page.goto("http://127.0.0.1:8766/terrain-dark-static.svg");
+  assert.equal(await page.locator("animate").count(), 0);
   await page.goto("http://127.0.0.1:8766/activity-dark-static.svg");
   assert.equal(await page.locator("animate").count(), 0);
   await page.close();

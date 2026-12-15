@@ -283,9 +283,9 @@ def validate(svg):
             raise ValueError("Executable or linked SVG attribute")
 
 
-def preview_html():
+def preview_html(include_terrain=False):
     pictures = []
-    for card in ("atlas", "activity"):
+    for card in (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
         pictures.append(f'''<picture>
 <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{card}-dark-static.svg">
 <source media="(prefers-reduced-motion: reduce)" srcset="{card}-light-static.svg">
@@ -297,12 +297,12 @@ def preview_html():
 <title>AXR Motion preview</title><style>
 :root{color-scheme:light dark}body{margin:0;padding:20px 12px;font:16px system-ui;background:Canvas;color:CanvasText}
 main{max-width:620px;margin:auto}img{display:block;width:100%;height:auto;margin:14px 0}p{font-size:14px}
-</style></head><body><main><h1>AXR Motion / v0.1</h1>
+</style></head><body><main><h1>AXR Motion / preview</h1>
 <p>Preview only. Public GitHub inventory and observed public events; not live streaming.</p>
 ''' + "\n".join(pictures) + "</main></body></html>"
 
 
-def generate(s):
+def generate(s, calendar=None):
     output = {}
     for theme in PALETTES:
         for name, renderer in (("atlas", atlas), ("activity", activity)):
@@ -311,7 +311,15 @@ def generate(s):
                 svg = renderer(s, theme, animated)
                 validate(svg)
                 output[filename] = svg
-    output["preview.html"] = preview_html()
+    if calendar is not None:
+        from motion_calendar import terrain
+        for theme in PALETTES:
+            for animated in (True, False):
+                name = f"terrain-{theme}" + ("" if animated else "-static") + ".svg"
+                svg = terrain(calendar, theme, animated)
+                validate(svg)
+                output[name] = svg
+    output["preview.html"] = preview_html(calendar is not None)
     return output
 
 
@@ -330,6 +338,7 @@ def main():
     parser.add_argument("--login", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--fixture", type=Path, help="Offline illustrative data; visibly marked DEMO")
+    parser.add_argument("--commit-terrain", action="store_true", help="Add public-only GraphQL commit terrain (requires token in live mode)")
     args = parser.parse_args()
     try:
         login = checked_login(args.login)
@@ -343,10 +352,16 @@ def main():
             now = dt.datetime.now(dt.timezone.utc)
             repos, events = collect(login, os.environ.get("GITHUB_TOKEN"))
         snapshot = normalize(login, repos, events, now, demo=bool(args.fixture))
-        publish(generate(snapshot), args.output)
+        calendar = None
+        if args.commit_terrain:
+            from motion_calendar import fixture, parse_response, query_public_commits
+            calendar = (parse_response(login, fixture(login), now, demo=True) if args.fixture
+                        else query_public_commits(login, now, os.environ.get("GITHUB_TOKEN")))
+        files = generate(snapshot, calendar)
+        publish(files, args.output)
     except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(1, "AXR Motion: generation failed (" + type(exc).__name__ + "); existing files not intentionally replaced.\n")
-    print("AXR Motion: 8 validated SVGs and preview.html generated.")
+    print(f"AXR Motion: {len(files)-1} validated SVGs and preview.html generated.")
 
 
 if __name__ == "__main__":
