@@ -19,6 +19,7 @@
 <text x="44" y="197" font-size="17" font-weight="550" text-anchor="start">axr-stats</text>
 <path d="M326 192H451" stroke="#292b31" stroke-width="1"/>
 <text x="596" y="197" font-size="13" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">2026-12-16</text>
+<circle class="motion" cx="326" cy="192" r="3" fill="#f04b61" opacity="0"><animate attributeName="cx" from="326" to="451" begin="0.0s" dur="1.7s" repeatCount="1"/><animate attributeName="opacity" values="0;1;1;0" begin="0.0s" dur="1.7s" repeatCount="1"/></circle>
 <circle cx="30" cy="225" r="3.5" fill="#f04b61"/>
 <text x="44" y="230" font-size="17" font-weight="550" text-anchor="start">icons</text>
 <path d="M326 225H451" stroke="#292b31" stroke-width="1"/>

@@ -1,6 +1,6 @@
 # AXR Motion — Visual Lab
 
-v0.3.3 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49681436760) · [Código](https://github.com/axrobert/axr-stats/commit/f83f6dafbb494b072478aecc9e3c76849c47167f).
+v0.3.4 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49682718566) · [Código](https://github.com/axrobert/axr-stats/commit/57ba5bf45c81cfdc705f675f5577c46ae48381db).
 
 Dados públicos de @axrobert. Atualização após validação de alterações no motor; não é streaming.
 

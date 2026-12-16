@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 338" width="620" height="338" role="img" aria-labelledby="title desc">
-<title id="title">Activity spectrum — @axrobert</title><desc id="desc">1 observed public events, including 0 push events, on owned public repositories over 30 UTC dates. Not a commit or contribution total.</desc>
+<title id="title">Activity spectrum — @axrobert</title><desc id="desc">2 observed public events, including 1 push events, on owned public repositories over 30 UTC dates. Not a commit or contribution total.</desc>
 <style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>
 <rect width="620" height="338" rx="12" fill="#f8f8f7"/>
 <g fill="#17181c">
 <text x="24" y="32" font-size="12" font-weight="700" text-anchor="start" fill="#a71736" class="mono">AXR / ACTIVITY SPECTRUM</text>
-<text x="24" y="81" font-size="36" font-weight="700" text-anchor="start">1</text>
+<text x="24" y="81" font-size="36" font-weight="700" text-anchor="start">2</text>
 <text x="24" y="103" font-size="12" font-weight="400" text-anchor="start" fill="#565a64" class="mono">OBSERVED EVENTS</text>
-<text x="342" y="81" font-size="36" font-weight="700" text-anchor="start">0</text>
+<text x="342" y="81" font-size="36" font-weight="700" text-anchor="start">1</text>
 <text x="342" y="103" font-size="12" font-weight="400" text-anchor="start" fill="#565a64" class="mono">PUSH EVENTS</text>
 <path d="M24 116H596" stroke="#d8d9dc" stroke-width="1"/>
 <path d="M24 142H596" stroke="#d8d9dc" stroke-width="1"/>
@@ -45,7 +45,7 @@
 <rect x="519" y="245" width="14" height="2" rx="1" fill="#d8d9dc"/>
 <rect x="538" y="245" width="14" height="2" rx="1" fill="#d8d9dc"/>
 <rect x="557" y="142.0" width="14" height="105.0" rx="2" fill="#e7a9b7"/>
-<rect x="576" y="245" width="14" height="2" rx="1" fill="#d8d9dc"/>
+<rect x="576" y="142.0" width="14" height="105.0" rx="2" fill="#e7a9b7"/>
 <text x="596" y="266" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">12-16</text>
 <text x="24" y="286" font-size="11" font-weight="400" text-anchor="start" fill="#565a64">30 UTC dates · public feed may be delayed</text>
 <path d="M24 300H596" stroke="#d8d9dc" stroke-width="1"/>
