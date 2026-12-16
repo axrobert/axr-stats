@@ -1,6 +1,6 @@
 # AXR Motion — Visual Lab
 
-v0.4 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49685840871) · [Código](https://github.com/axrobert/axr-stats/commit/1f475d5600dd9eabb8b7b5327db7b606383f0b36).
+v0.4.1 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49690465295) · [Código](https://github.com/axrobert/axr-stats/commit/059b6a794a97169fdb54c59620dc67fad18d47e0).
 
 Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estatísticas são atualizadas após validação de alterações no motor, não em streaming.
 
@@ -98,5 +98,40 @@ Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estat�
 </picture>
 
 [Estático escuro](assets/terrain-dark-static.svg) · [Estático claro](assets/terrain-light-static.svg)
+
+## Stack técnica
+
+24 tecnologias declaradas no perfil, organizadas por finalidade. Não são níveis de domínio ou métricas de uso.
+
+### Infraestrutura e automação
+
+<img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Linux%20-%20V3.png?raw=true" width="46" alt="Linux" title="Linux"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Bash%20-%20V3.png?raw=true" width="46" alt="Bash" title="Bash"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Docker%20-%20V3.png?raw=true" width="46" alt="Docker" title="Docker"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Kubernetes%20-%20V3.png?raw=true" width="46" alt="Kubernetes" title="Kubernetes">
+
+Linux · Bash · Docker · Kubernetes
+
+### Desenvolvimento
+
+<img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/C%20-%20V3.png?raw=true" width="46" alt="C" title="C"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Python%20-%20V3.png?raw=true" width="46" alt="Python" title="Python"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Javascript%20-%20V3.png?raw=true" width="46" alt="Javascript" title="Javascript"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/HTML%205%20-%20V3.png?raw=true" width="46" alt="HTML5" title="HTML5"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/CSS%203%20-%20V3.png?raw=true" width="46" alt="CSS3" title="CSS3">
+
+C · Python · Javascript · HTML5 · CSS3
+
+### Dados e configuração
+
+<img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/SQL%20-%20V3.png?raw=true" width="46" alt="SQL" title="SQL"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/MySQL%20-%20V3.png?raw=true" width="46" alt="MySQL" title="MySQL"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/YAML%20-%20V3.png?raw=true" width="46" alt="YAML" title="YAML"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/JSON%20%20-%20V3.png?raw=true" width="46" alt="JSON" title="JSON">
+
+SQL · MySQL · YAML · JSON
+
+### Ferramentas e design
+
+<img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Git%20-%20V3.png?raw=true" width="46" alt="Git" title="Git"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Github%20-%20V3.png?raw=true" width="46" alt="Github" title="Github"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Markdown%20-%20V3.png?raw=true" width="46" alt="Markdown" title="Markdown"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Figma%20-%20V3.png?raw=true" width="46" alt="Figma" title="Figma">
+
+Git · Github · Markdown · Figma
+
+### Sistemas operacionais
+
+<img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Arch%20Linux%20-%20V3.png?raw=true" width="46" alt="Arch Linux" title="Arch Linux"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Debian%20-%20V3.png?raw=true" width="46" alt="Debian" title="Debian"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/CentOS%20-%20V3.png?raw=true" width="46" alt="CentOS" title="CentOS"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/RedHat%20-%20V3.png?raw=true" width="46" alt="Redhat" title="Redhat"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Ubuntu%20-%20V3.png?raw=true" width="46" alt="Ubuntu" title="Ubuntu"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/MacOS%20Sonoma%20-%20V3.png?raw=true" width="46" alt="MacOS Sonoma" title="MacOS Sonoma"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Win10%20-%20V3.png?raw=true" width="46" alt="Windows 10" title="Windows 10">
+
+Arch Linux · Debian · CentOS · Redhat · Ubuntu · MacOS Sonoma · Windows 10
+
 
 [PR #27](https://github.com/axrobert/axr-stats/pull/27)
