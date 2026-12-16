@@ -1,8 +1,21 @@
 # AXR Motion — Visual Lab
 
-v0.3.2 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49679850812) · [Código](https://github.com/axrobert/axr-stats/commit/cfb109a82c41e73b1f368a830c3fe524dc664e20).
+v0.3.3 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49681436760) · [Código](https://github.com/axrobert/axr-stats/commit/f83f6dafbb494b072478aecc9e3c76849c47167f).
 
 Dados públicos de @axrobert. Atualização após validação de alterações no motor; não é streaming.
+
+<picture>
+  <source media="(max-width: 480px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/avatar-compact-dark-static.svg">
+  <source media="(max-width: 480px) and (prefers-reduced-motion: reduce)" srcset="assets/avatar-compact-light-static.svg">
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/avatar-compact-dark.svg">
+  <source media="(max-width: 480px)" srcset="assets/avatar-compact-light.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/avatar-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/avatar-light-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/avatar-dark.svg">
+  <img src="assets/avatar-light.svg" width="100%" alt="AXR avatar — public GitHub data">
+</picture>
+
+[Avatar estático escuro](assets/avatar-dark-static.svg) · [Avatar estático claro](assets/avatar-light-static.svg) · [Avatar compacto](assets/avatar-compact-dark.svg)
 
 <picture>
   <source media="(max-width: 480px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/composition-compact-dark-static.svg">
