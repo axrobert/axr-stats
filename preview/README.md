@@ -1,6 +1,6 @@
 # AXR Motion — Visual Lab
 
-v0.3.5 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49683312443) · [Código](https://github.com/axrobert/axr-stats/commit/a5dec7452992b373b8497b1b149aa57093512ae5).
+v0.3.6 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49685151864) · [Código](https://github.com/axrobert/axr-stats/commit/ada7abec9f32619bda09aba0c748110d43b6fc79).
 
 Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estatísticas são atualizadas após validação de alterações no motor, não em streaming.
 
@@ -31,6 +31,14 @@ Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estat�
 [Compacto escuro](assets/composition-compact-dark.svg) · [Compacto claro](assets/composition-compact-light.svg) · [Estático escuro](assets/composition-dark-static.svg) · [Estático claro](assets/composition-light-static.svg)
 
 ## Componentes independentes
+
+### Formatos do avatar
+
+**Circle** · [Animado escuro](assets/avatar-circle-dark.svg) · [Animado claro](assets/avatar-circle-light.svg) · [Estático](assets/avatar-circle-dark-static.svg) · [Compacto](assets/avatar-circle-compact-dark.svg)
+
+**Square** · [Animado escuro](assets/avatar-square-dark.svg) · [Animado claro](assets/avatar-square-light.svg) · [Estático](assets/avatar-square-dark-static.svg) · [Compacto](assets/avatar-square-compact-dark.svg)
+
+**Rounded** · [Animado escuro](assets/avatar-rounded-dark.svg) · [Animado claro](assets/avatar-rounded-light.svg) · [Estático](assets/avatar-rounded-dark-static.svg) · [Compacto](assets/avatar-rounded-compact-dark.svg)
 
 ### Identity
 
