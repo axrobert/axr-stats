@@ -144,3 +144,7 @@ static variants, public data filtering and gallery verification are retained.
 ## v0.3.6 — selectable avatar crop
 
 Use `--avatar-shape circle|square|rounded` to select the main avatar; circle remains default. `--avatar-variants` exports all three in both themes, sizes and motion modes. Square preserves all 2304 samples for opaque images. One particle layer avoids duplicate geometry; transforms are suppressed by reduced-motion CSS. The gallery exposes direct links for each crop. No interactive selector is installed in the official README or existing AXR customizer.
+
+## v0.4 — Repository topology
+
+Use `--topology` for eight responsive language-map variants. Nodes represent eligible owned public repositories, with a cap of 72 visible nodes and seven language lanes. Totals include omitted nodes. Hollow nodes are forks; muted nodes are archived. Pulses indicate observed public push events, not commits. Connections are language membership, never inferred dependencies. Existing avatar variants remain unchanged.

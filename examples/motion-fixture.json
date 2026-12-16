@@ -11,7 +11,8 @@
       "fork": false,
       "archived": false,
       "pushed_at": "2026-12-14T12:00:00Z",
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "language": "Python"
     },
     {
       "name": "signal-lab",
@@ -23,7 +24,8 @@
       "fork": false,
       "archived": false,
       "pushed_at": "2026-12-13T12:00:00Z",
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "language": "Rust"
     },
     {
       "name": "tiny-editor",
@@ -35,7 +37,8 @@
       "fork": false,
       "archived": false,
       "pushed_at": "2026-12-10T12:00:00Z",
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "language": "Shell"
     },
     {
       "name": "atlas-docs",
@@ -47,7 +50,8 @@
       "fork": false,
       "archived": false,
       "pushed_at": "2026-12-08T12:00:00Z",
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "language": "JavaScript"
     },
     {
       "name": "kernel-notes",
@@ -59,7 +63,8 @@
       "fork": false,
       "archived": false,
       "pushed_at": "2026-12-05T12:00:00Z",
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "language": "HTML"
     },
     {
       "name": "example-fork",
@@ -71,7 +76,8 @@
       "fork": true,
       "archived": false,
       "pushed_at": "2026-12-12T12:00:00Z",
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "language": null
     }
   ],
   "events": [
