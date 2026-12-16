@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 454" width="360" height="454" role="img" aria-labelledby="title desc">
+<title id="title">AXR / Public development — @axrobert</title><desc id="desc">31 owned public repositories; 52 public commit contributions across 84 UTC dates, 5 active days. Private activity excluded.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>
+<rect width="360" height="454" rx="0" fill="#f8f8f7"/>
+<g fill="#17181c">
+<text x="16" y="26" font-size="11" font-weight="400" text-anchor="start" fill="#565a64" class="mono">PUBLIC DEVELOPMENT</text>
+<text x="344" y="26" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">UTC / 12-16</text>
+<text x="16" y="80" font-size="44" font-weight="800" text-anchor="start" fill="#17181c" class="mono">AXR</text>
+<text x="16" y="101" font-size="14" font-weight="400" text-anchor="start" fill="#565a64" class="mono">@axrobert</text>
+<path d="M16 116H344" stroke="#d8d9dc" stroke-width="1"/>
+<path class="motion" d="M16 116H344" stroke="#a71736" stroke-width="1.6" stroke-dasharray="328" stroke-dashoffset="328" opacity="0"><animate attributeName="stroke-dashoffset" from="328" to="0" dur=".85s"/><animate attributeName="opacity" values="0;1;0" dur=".85s"/></path>
+<text x="16.0" y="158" font-size="32" font-weight="700" text-anchor="start" fill="#17181c" class="mono">31</text>
+<text x="16.0" y="178" font-size="10" font-weight="400" text-anchor="start" fill="#565a64" class="mono">PUBLIC REPOS</text>
+<text x="125.33" y="158" font-size="32" font-weight="700" text-anchor="start" fill="#17181c" class="mono">52</text>
+<text x="125.33" y="178" font-size="10" font-weight="400" text-anchor="start" fill="#565a64" class="mono">PUBLIC COMMITS</text>
+<text x="234.67" y="158" font-size="32" font-weight="700" text-anchor="start" fill="#17181c" class="mono">5</text>
+<text x="234.67" y="178" font-size="10" font-weight="400" text-anchor="start" fill="#565a64" class="mono">ACTIVE DAYS</text>
+<text x="16" y="207" font-size="11" font-weight="700" text-anchor="start" fill="#a71736" class="mono">COMMIT HISTORY</text>
+<text x="344" y="207" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">12 WEEKS</text>
+<path d="M16.0 220L16.0 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M43.333 220L43.333 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M70.667 220L70.667 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M98.0 220L98.0 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M125.333 220L125.333 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M152.667 220L152.667 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M180.0 220L180.0 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M207.333 220L207.333 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M234.667 220L234.667 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M262.0 220L262.0 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M289.333 220L289.333 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M316.667 220L316.667 280" stroke="#d8d9dc" stroke-width="0.65"/>
+<path d="M16 280H344" stroke="#d8d9dc" stroke-width="1"/>
+<rect x="16.000" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="19.905" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="23.810" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="27.714" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="31.619" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="35.524" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="39.429" y="257.143" width="2.905" height="22.857" fill="#a71736"><title>2026-09-30: 8 public commits</title></rect>
+<rect class="motion" x="39.429" y="257.143" width="2.905" height="22.857" fill="#17181c" opacity="0"><animate attributeName="opacity" values="0;.55;0" begin="0.108s" dur=".5s" repeatCount="1"/></rect>
+<rect x="43.333" y="268.571" width="2.905" height="11.429" fill="#a71736"><title>2026-10-01: 4 public commits</title></rect>
+<rect class="motion" x="43.333" y="268.571" width="2.905" height="11.429" fill="#17181c" opacity="0"><animate attributeName="opacity" values="0;.55;0" begin="0.126s" dur=".5s" repeatCount="1"/></rect>
+<rect x="47.238" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="51.143" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="55.048" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="58.952" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="62.857" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="66.762" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="70.667" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="74.571" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="78.476" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="82.381" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="86.286" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="90.190" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="94.095" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="98.000" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="101.905" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="105.810" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="109.714" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="113.619" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="117.524" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="121.429" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="125.333" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="129.238" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="133.143" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="137.048" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="140.952" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="144.857" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="148.762" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="152.667" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="156.571" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="160.476" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="164.381" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="168.286" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="172.190" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="176.095" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="180.000" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="183.905" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="187.810" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="191.714" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="195.619" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="199.524" y="228.571" width="2.905" height="51.429" fill="#a71736"><title>2026-11-10: 18 public commits</title></rect>
+<rect class="motion" x="199.524" y="228.571" width="2.905" height="51.429" fill="#17181c" opacity="0"><animate attributeName="opacity" values="0;.55;0" begin="0.846s" dur=".5s" repeatCount="1"/></rect>
+<rect x="203.429" y="220.000" width="2.905" height="60.000" fill="#a71736"><title>2026-11-11: 21 public commits</title></rect>
+<rect class="motion" x="203.429" y="220.000" width="2.905" height="60.000" fill="#17181c" opacity="0"><animate attributeName="opacity" values="0;.55;0" begin="0.864s" dur=".5s" repeatCount="1"/></rect>
+<rect x="207.333" y="277.143" width="2.905" height="2.857" fill="#a71736"><title>2026-11-12: 1 public commits</title></rect>
+<rect class="motion" x="207.333" y="277.143" width="2.905" height="2.857" fill="#17181c" opacity="0"><animate attributeName="opacity" values="0;.55;0" begin="0.882s" dur=".5s" repeatCount="1"/></rect>
+<rect x="211.238" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="215.143" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="219.048" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="222.952" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="226.857" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="230.762" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="234.667" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="238.571" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="242.476" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="246.381" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="250.286" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="254.190" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="258.095" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="262.000" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="265.905" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="269.810" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="273.714" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="277.619" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="281.524" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="285.429" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="289.333" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="293.238" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="297.143" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="301.048" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="304.952" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="308.857" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="312.762" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="316.667" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="320.571" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="324.476" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="328.381" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="332.286" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="336.190" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<rect x="340.095" y="278" width="2.905" height="2" fill="#d8d9dc"/>
+<text x="16" y="297" font-size="11" font-weight="400" text-anchor="start" fill="#565a64" class="mono">09-24</text>
+<text x="180.0" y="297" font-size="11" font-weight="400" text-anchor="middle" fill="#565a64" class="mono">PEAK 21</text>
+<text x="344" y="297" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">12-16</text>
+<path d="M16 310H344" stroke="#d8d9dc" stroke-width="1"/>
+<text x="16" y="330" font-size="11" font-weight="700" text-anchor="start" fill="#a71736" class="mono">RECENT PUBLIC PROJECTS</text>
+<text x="16" y="352" font-size="14" font-weight="550" text-anchor="start" fill="#17181c">axr-stats</text>
+<text x="344" y="352" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">2026-12-16</text>
+<text x="16" y="374" font-size="14" font-weight="550" text-anchor="start" fill="#17181c">icons</text>
+<text x="344" y="374" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">2026-11-13</text>
+<text x="16" y="396" font-size="14" font-weight="550" text-anchor="start" fill="#17181c">myteste</text>
+<text x="344" y="396" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">2026-09-22</text>
+<path d="M16 422H344" stroke="#d8d9dc" stroke-width="1"/>
+<text x="16" y="441" font-size="11" font-weight="400" text-anchor="start" fill="#565a64">Public commit contributions only</text>
+<text x="344" y="441" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">GitHub</text>
+</g></svg>

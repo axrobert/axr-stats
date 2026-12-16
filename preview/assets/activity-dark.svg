@@ -1,1 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 338" width="620" height="338" role="img" aria-labelledby="title desc"><title id="title">Activity spectrum — @axrobert</title><desc id="desc">1 observed public events, including 0 push events, on owned public repositories over 30 UTC dates. Not a commit or contribution total.</desc><style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(prefers-reduced-motion:reduce){.motion{display:none}}</style><rect width="620" height="338" rx="12" fill="#08090b"/><g fill="#f4f4f5"><text x="24" y="32" font-size="12" font-weight="700" text-anchor="start" fill="#f04b61" class="mono">AXR / ACTIVITY SPECTRUM</text><text x="24" y="81" font-size="36" font-weight="700" text-anchor="start">1</text><text x="24" y="103" font-size="12" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">OBSERVED EVENTS</text><text x="342" y="81" font-size="36" font-weight="700" text-anchor="start">0</text><text x="342" y="103" font-size="12" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">PUSH EVENTS</text><path d="M24 116H596" stroke="#292b31" stroke-width="1"/><path d="M24 142H596" stroke="#292b31" stroke-width="1"/><path d="M24 247H596" stroke="#292b31" stroke-width="1"/><text x="596" y="136" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">PEAK 1</text><rect x="25" y="245" width="14" height="2" rx="1" fill="#292b31"/><text x="25" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">11-16</text><rect x="44" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="63" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="82" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="101" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="120" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="139" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="158" y="245" width="14" height="2" rx="1" fill="#292b31"/><text x="158" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">11-23</text><rect x="177" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="196" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="215" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="234" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="253" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="272" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="291" y="245" width="14" height="2" rx="1" fill="#292b31"/><text x="291" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">11-30</text><rect x="310" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="329" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="348" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="367" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="386" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="405" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="424" y="245" width="14" height="2" rx="1" fill="#292b31"/><text x="424" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">12-07</text><rect x="443" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="462" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="481" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="500" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="519" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="538" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="557" y="245" width="14" height="2" rx="1" fill="#292b31"/><rect x="576" y="142" width="14" height="105" rx="2" fill="#6e2635"/><rect class="motion" x="576" y="142" width="14" height="105" rx="2" fill="#f04b61" opacity="0"><animate attributeName="opacity" values="0;0.9;0" dur="0.8s" begin="1.595s" repeatCount="1"/></rect><text x="596" y="266" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">12-15</text><text x="24" y="286" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad">30 UTC dates · public feed may be delayed</text><path d="M24 300H596" stroke="#292b31" stroke-width="1"/><text x="24" y="321" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">Observed public events · not commit totals</text><text x="596" y="321" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">UTC · 2026-12-15</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 338" width="620" height="338" role="img" aria-labelledby="title desc">
+<title id="title">Activity spectrum — @axrobert</title><desc id="desc">1 observed public events, including 0 push events, on owned public repositories over 30 UTC dates. Not a commit or contribution total.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>
+<rect width="620" height="338" rx="12" fill="#08090b"/>
+<g fill="#f4f4f5">
+<text x="24" y="32" font-size="12" font-weight="700" text-anchor="start" fill="#f04b61" class="mono">AXR / ACTIVITY SPECTRUM</text>
+<text x="24" y="81" font-size="36" font-weight="700" text-anchor="start">1</text>
+<text x="24" y="103" font-size="12" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">OBSERVED EVENTS</text>
+<text x="342" y="81" font-size="36" font-weight="700" text-anchor="start">0</text>
+<text x="342" y="103" font-size="12" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">PUSH EVENTS</text>
+<path d="M24 116H596" stroke="#292b31" stroke-width="1"/>
+<path d="M24 142H596" stroke="#292b31" stroke-width="1"/>
+<path d="M24 247H596" stroke="#292b31" stroke-width="1"/>
+<text x="596" y="136" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">PEAK 1</text>
+<rect x="25" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<text x="25" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">11-17</text>
+<rect x="44" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="63" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="82" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="101" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="120" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="139" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="158" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<text x="158" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">11-24</text>
+<rect x="177" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="196" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="215" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="234" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="253" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="272" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="291" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<text x="291" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">12-01</text>
+<rect x="310" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="329" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="348" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="367" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="386" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="405" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="424" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<text x="424" y="266" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">12-08</text>
+<rect x="443" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="462" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="481" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="500" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="519" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="538" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<rect x="557" y="142.0" width="14" height="105.0" rx="2" fill="#6e2635"/>
+<rect class="motion" x="557" y="142.0" width="14" height="105.0" rx="2" fill="#f04b61" opacity="0"><animate attributeName="opacity" values="0;0.9;0" dur="0.8s" begin="1.540s" repeatCount="1"/></rect>
+<rect x="576" y="245" width="14" height="2" rx="1" fill="#292b31"/>
+<text x="596" y="266" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">12-16</text>
+<text x="24" y="286" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad">30 UTC dates · public feed may be delayed</text>
+<path d="M24 300H596" stroke="#292b31" stroke-width="1"/>
+<text x="24" y="321" font-size="11" font-weight="400" text-anchor="start" fill="#a1a5ad" class="mono">Observed public events · not commit totals</text>
+<text x="596" y="321" font-size="11" font-weight="400" text-anchor="end" fill="#a1a5ad" class="mono">UTC · 2026-12-16</text>
+</g></svg>
