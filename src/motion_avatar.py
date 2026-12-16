@@ -1,4 +1,4 @@
-"""AXR Motion v0.3.5: seamless particle reconstruction of the public GitHub avatar.
+"""AXR Motion v0.3.6: seamless particle reconstruction of the public GitHub avatar.
 
 No third-party image services, generated faces, external SVG resources or JS.
 Pillow decodes the bounded raster; the SVG uses only sampled, colored circles.
@@ -26,6 +26,18 @@ HOLD_END = .76
 COLOR = re.compile(r"#[0-9a-f]{6}")
 
 
+SHAPES = ("circle", "square", "rounded")
+
+def inside(col, row, shape):
+    if shape not in SHAPES:
+        raise ValueError("Unknown avatar shape")
+    x, y = abs((col+.5)/GRID-.5), abs((row+.5)/GRID-.5)
+    if shape == "square":
+        return True
+    if shape == "rounded":
+        return max(0,x-.36)**2 + max(0,y-.36)**2 <= .14**2
+    return x*x+y*y <= .48**2
+
 def read_bounded(request, limit):
     try:
         with urllib.request.build_opener(motion.NoRedirect()).open(request, timeout=20) as response:
@@ -37,7 +49,7 @@ def read_bounded(request, limit):
     return data
 
 
-def public_avatar(login, token=None, reader=read_bounded):
+def public_avatar(login, token=None, reader=read_bounded, shape="circle"):
     login = motion.checked_login(login)
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "AXR-Motion/0.3.5",
                "X-GitHub-Api-Version": "2022-11-28"}
@@ -55,10 +67,10 @@ def public_avatar(login, token=None, reader=read_bounded):
     image_req = urllib.request.Request(
         f"https://avatars.githubusercontent.com/u/{user_id}?s=160&v=4",
         headers={"Accept": "image/png,image/jpeg,image/webp", "User-Agent": "AXR-Motion/0.3.5"})
-    return sample_avatar(reader(image_req, MAX_AVATAR_BYTES))
+    return sample_avatar(reader(image_req, MAX_AVATAR_BYTES), shape)
 
 
-def sample_avatar(raw):
+def sample_avatar(raw, shape="circle"):
     from PIL import Image, ImageOps
     if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_AVATAR_BYTES:
         raise ValueError("Invalid avatar byte size")
@@ -69,17 +81,17 @@ def sample_avatar(raw):
             # Use the first frame of animated avatars. Normalize orientation.
             tile = ImageOps.fit(ImageOps.exif_transpose(src).convert("RGBA"), (GRID, GRID),
                                 method=Image.Resampling.LANCZOS)
-            return _sample_tile(tile)
+            return _sample_tile(tile, shape)
     except (OSError, Image.DecompressionBombError):
         raise ValueError("Invalid avatar raster") from None
 
 
-def _sample_tile(tile):
+def _sample_tile(tile, shape="circle"):
     points = []
     for row in range(GRID):
         for col in range(GRID):
             nx, ny = (col+.5)/GRID-.5, (row+.5)/GRID-.5
-            if nx*nx + ny*ny > .48**2:
+            if not inside(col, row, shape):
                 continue
             r, g, b, a = tile.getpixel((col, row))
             if a < 24:
@@ -90,19 +102,19 @@ def _sample_tile(tile):
     return tuple(points)
 
 
-def fixture_pixels():
+def fixture_pixels(shape="circle"):
     """Synthetic geometric color sample, never used as the live avatar."""
     points = []
     for row in range(GRID):
         for col in range(GRID):
             x, y = (col+.5)/GRID-.5, (row+.5)/GRID-.5
-            if x*x + y*y <= .48**2:
+            if inside(col, row, shape):
                 color = "#e84c65" if abs(x+y*.6) < .14 else "#6c7184" if y > .08 else "#c7cad2"
                 points.append((col, row, color, 255))
     return tuple(points)
 
 
-def _checked_points(pixels):
+def _checked_points(pixels, shape="circle"):
     if not isinstance(pixels, (list, tuple)) or not 0 < len(pixels) <= GRID*GRID:
         raise ValueError("Invalid particle sample")
     seen = set()
@@ -111,13 +123,13 @@ def _checked_points(pixels):
                 or not isinstance(color, str) or not COLOR.fullmatch(color)
                 or type(a) is not int or not 24 <= a <= 255 or (col, row) in seen):
             raise ValueError("Invalid particle")
-        if ((col+.5)/GRID-.5)**2 + ((row+.5)/GRID-.5)**2 > .48**2:
-            raise ValueError("Particle outside circular crop")
+        if not inside(col, row, shape):
+            raise ValueError("Particle outside selected crop")
         seen.add((col, row))
 
 
-def render(s, pixels, theme, animated=True, compact=False):
-    _checked_points(pixels)
+def render(s, pixels, theme, animated=True, compact=False, shape="circle"):
+    _checked_points(pixels, shape)
     login = motion.checked_login(s["login"])
     width, height = (360, 172) if compact else (620, 196)
     inset = 16 if compact else 24
@@ -130,28 +142,20 @@ def render(s, pixels, theme, animated=True, compact=False):
     bg, fg, muted, rule, accent, soft = palette
     source = "Illustrative fixture. Geometric color sample." if s["demo"] else "Reconstructed from the public GitHub avatar."
     p = motion.svg_start("Avatar particle identity — @" + login,
-                         source + f" {len(pixels)} sampled particles.", width, height, palette)
+                         source + f" {len(pixels)} sampled particles. Crop: {shape}.", width, height, palette)
     p[3] = p[3].replace('rx="12"', 'rx="0"')
     if animated:
-        p.append('<style>@media(prefers-reduced-motion:reduce){#portrait-final{opacity:1!important}#portrait-motion{display:none!important}}</style>')
-    # Static final layer remains visible even if SMIL is unsupported.
-    p.append('<g id="portrait-final" opacity="1">')
-    if animated:
-        p.append('<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.20;.76;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>')
-    # Reuse exactly the same circle markup in both layers. Omit opaque alpha
-    # attributes, round positions to 0.1 logical pixels, and avoid whitespace
-    # between circles. This leaves room for the denser sample in the 250KB cap.
+        p.append('<style>@media(prefers-reduced-motion:reduce){.particle-cohort{transform:none!important}}</style>')
     def circle(point):
         col, row, color, a = point
         x, y = x0+(col+.5)*step, y0+(row+.5)*step
         alpha = "" if a == 255 else f' opacity="{a/255:.3f}"'.replace('"0.', '".')
-        return f'<circle cx="{f"{x:.1f}".removesuffix(".0")}" cy="{f"{y:.1f}".removesuffix(".0")}" r="{radius:.2f}" fill="{color}"{alpha}/>'
+        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="{color}"{alpha}/>'
 
-    p.append("".join(circle(point) for point in pixels))
-    p.append("</g>")
-    if animated:
-        p.append('<g id="portrait-motion" class="motion" opacity="0">')
-        p.append('<animate attributeName="opacity" values="1;0;1;1" keyTimes="0;.20;.76;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>')
+    p.append('<g id="portrait-final">')
+    if not animated:
+        p.append("".join(circle(point) for point in pixels))
+    else:
         # Jitter the cohort boundaries deterministically so moving fragments
         # are not a grid of visible square tiles. Keep the same 36-track cap.
         groups = {}
@@ -200,10 +204,10 @@ def render(s, pixels, theme, animated=True, compact=False):
             # The first and last keyframes are identical. During the hold,
             # the static layer is visible; SMIL-disabled browsers also show it.
             splines = ".2 .65 .3 1;.2 .7 .3 1;0 0 1 1;.4 0 .65 .8;.2 .6 .3 1;0 0 1 1"
-            p.append(f'<g transform="translate({first})"><animateTransform attributeName="transform" type="translate" values="{values}" keyTimes="{times}" calcMode="spline" keySplines="{splines}" dur="{DURATION}s" repeatCount="indefinite"/>')
+            p.append(f'<g class="particle-cohort"><animateTransform attributeName="transform" type="translate" values="{values}" keyTimes="{times}" calcMode="spline" keySplines="{splines}" dur="{DURATION}s" repeatCount="indefinite"/>')
             p.append("".join(circle(point) for point in members))
             p.append("</g>")
-        p.append("</g>")
+    p.append("</g>")
     left = x0+portrait+(14 if compact else 32)
     right = width-inset
     word = "AXR" if login.lower() == "axrobert" else motion.short(login.upper(), 8)

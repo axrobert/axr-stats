@@ -14,7 +14,7 @@ import motion
 
 CARDS = ("avatar", "composition", "identity", "atlas", "activity", "terrain")
 NAMES = tuple(f"{name}-{theme}{suffix}.svg"
-              for name in (*CARDS, "composition-compact", "avatar-compact")
+              for name in (*CARDS, "composition-compact", "avatar-compact", "avatar-circle", "avatar-circle-compact", "avatar-square", "avatar-square-compact", "avatar-rounded", "avatar-rounded-compact")
               for theme in ("dark", "light") for suffix in ("", "-static"))
 
 
@@ -83,8 +83,11 @@ def publish(root, dest):
     if manifest["source"] != sha or manifest["run"] != run or manifest["sha256"] != {name: digest(data) for name, data in assets.items()}:
         raise ValueError("Manifest mismatch; gallery unchanged")
     date = dt.date.fromisoformat(manifest["generated_utc"]).isoformat()
-    desc = f"v0.3.5 · {date} UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/{run}) · [Código](https://github.com/axrobert/axr-stats/commit/{sha})."
+    desc = f"v0.3.6 · {date} UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/{run}) · [Código](https://github.com/axrobert/axr-stats/commit/{sha})."
     readme = "# AXR Motion — Visual Lab\n\n" + desc + "\n\nDados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estatísticas são atualizadas após validação de alterações no motor, não em streaming.\n\n" + picture("avatar") + "\n\n[Avatar estático escuro](assets/avatar-dark-static.svg) · [Avatar estático claro](assets/avatar-light-static.svg) · [Avatar compacto](assets/avatar-compact-dark.svg)\n\n" + picture("composition") + "\n\n[Compacto escuro](assets/composition-compact-dark.svg) · [Compacto claro](assets/composition-compact-light.svg) · [Estático escuro](assets/composition-dark-static.svg) · [Estático claro](assets/composition-light-static.svg)\n\n## Componentes independentes\n\n"
+    readme += "### Formatos do avatar\n\n".replace("\\n","\n")
+    for shape in ("circle", "square", "rounded"):
+        readme += f"**{shape.title()}** · [Animado escuro](assets/avatar-{shape}-dark.svg) · [Animado claro](assets/avatar-{shape}-light.svg) · [Estático](assets/avatar-{shape}-dark-static.svg) · [Compacto](assets/avatar-{shape}-compact-dark.svg)\n\n"
     for name in CARDS[2:]:
         readme += f"### {name.title()}\n\n" + picture(name) + f"\n\n[Estático escuro](assets/{name}-dark-static.svg) · [Estático claro](assets/{name}-light-static.svg)\n\n"
     readme += "[PR #27](https://github.com/axrobert/axr-stats/pull/27)\n"

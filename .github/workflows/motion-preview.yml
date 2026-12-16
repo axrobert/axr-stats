@@ -45,7 +45,7 @@ jobs:
       - name: Offline unit tests
         run: python -m unittest discover -s tests -p 'test_motion*.py' -v
       - name: Generate deterministic fixture preview
-        run: python src/motion.py --login demo-user --fixture examples/motion-fixture.json --commit-terrain --identity --composition --avatar --output motion-demo
+        run: python src/motion.py --login demo-user --fixture examples/motion-fixture.json --commit-terrain --identity --composition --avatar --avatar-variants --output motion-demo
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
@@ -75,7 +75,7 @@ jobs:
       - name: Generate real GraphQL commit terrain and complete preview
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python src/motion.py --login axrobert --commit-terrain --identity --composition --avatar --output motion-real-graphql
+        run: python src/motion.py --login axrobert --commit-terrain --identity --composition --avatar --avatar-variants --output motion-real-graphql
       - name: Build verified gallery manifest
         run: python scripts/motion_gallery.py pack motion-real-graphql
       - name: Upload GraphQL preview

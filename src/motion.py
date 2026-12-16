@@ -309,7 +309,7 @@ main{max-width:920px;margin:auto}img{display:block;width:100%;height:auto;margin
 ''' + "\n".join(pictures) + "</main></body></html>"
 
 
-def generate(s, calendar=None, identity_enabled=False, composition_enabled=False, avatar_pixels=None):
+def generate(s, calendar=None, identity_enabled=False, composition_enabled=False, avatar_pixels=None, avatar_shape="circle", avatar_variants=None):
     output = {}
     for theme in PALETTES:
         for name, renderer in (("atlas", atlas), ("activity", activity)):
@@ -354,9 +354,19 @@ def generate(s, calendar=None, identity_enabled=False, composition_enabled=False
             for animated in (True, False):
                 for compact in (False, True):
                     name = "avatar" + ("-compact" if compact else "") + f"-{theme}" + ("" if animated else "-static") + ".svg"
-                    svg = render(s, avatar_pixels, theme, animated, compact)
+                    svg = render(s, avatar_pixels, theme, animated, compact, avatar_shape)
                     validate(svg)
                     output[name] = svg
+    if avatar_variants:
+        from motion_avatar import render
+        for shape, points in avatar_variants.items():
+            for theme in PALETTES:
+                for animated in (True, False):
+                    for compact in (False, True):
+                        name = f"avatar-{shape}" + ("-compact" if compact else "") + f"-{theme}" + ("" if animated else "-static") + ".svg"
+                        svg = render(s, points, theme, animated, compact, shape)
+                        validate(svg)
+                        output[name] = svg
     output["preview.html"] = preview_html(calendar is not None, identity_enabled, composition_enabled, avatar_pixels is not None)
     return output
 
@@ -380,6 +390,8 @@ def main():
     parser.add_argument("--identity", action="store_true", help="Add procedural typographic identity")
     parser.add_argument("--composition", action="store_true", help="Add compact integrated profile composition")
     parser.add_argument("--avatar", action="store_true", help="Add public avatar particle reconstruction (Pillow required)")
+    parser.add_argument("--avatar-shape", choices=("circle","square","rounded"), default="circle")
+    parser.add_argument("--avatar-variants", action="store_true", help="Generate all three crop variants")
     args = parser.parse_args()
     try:
         login = checked_login(args.login)
@@ -399,10 +411,14 @@ def main():
             calendar = (parse_response(login, fixture(login), now, demo=True) if args.fixture
                         else query_public_commits(login, now, os.environ.get("GITHUB_TOKEN")))
         pixels = None
+        variants = None
         if args.avatar:
             from motion_avatar import fixture_pixels, public_avatar
-            pixels = fixture_pixels() if args.fixture else public_avatar(login, os.environ.get("GITHUB_TOKEN"))
-        files = generate(snapshot, calendar, args.identity, args.composition, pixels)
+            pixels = fixture_pixels("square") if args.fixture else public_avatar(login, os.environ.get("GITHUB_TOKEN"), shape="square")
+            from motion_avatar import inside, SHAPES
+            variants = {shape: tuple(p for p in pixels if inside(p[0],p[1],shape)) for shape in SHAPES} if args.avatar_variants else None
+            pixels = tuple(p for p in pixels if inside(p[0],p[1],args.avatar_shape))
+        files = generate(snapshot, calendar, args.identity, args.composition, pixels, args.avatar_shape, variants)
         publish(files, args.output)
     except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(1, "AXR Motion: generation failed (" + type(exc).__name__ + "); existing files not intentionally replaced.\n")

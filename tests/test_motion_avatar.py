@@ -70,12 +70,12 @@ class AvatarTests(unittest.TestCase):
                     self.assertEqual(times, sorted(set(times)))
                     self.assertEqual(len(values), len(times))
                     self.assertEqual(len(track.attrib["keySplines"].split(";")), len(times)-1)
-                self.assertEqual(animated.count("<circle "), len(dots)*2)
+                self.assertEqual(animated.count("<circle "), len(dots))
                 self.assertEqual(animated, avatar.render(s, dots, theme, True, compact))
                 def final(svg):
                     root = ET.fromstring(svg)
-                    return [n.attrib for n in root.findall(".//{http://www.w3.org/2000/svg}g[@id='portrait-final']/{http://www.w3.org/2000/svg}circle")]
-                self.assertEqual(final(static), final(animated))
+                    return [n.attrib for n in root.findall(".//{http://www.w3.org/2000/svg}g[@id='portrait-final']//{http://www.w3.org/2000/svg}circle")]
+                self.assertEqual(sorted(map(str, final(static))), sorted(map(str, final(animated))))
                 self.assertEqual(len(final(static)), len(dots))
         with self.assertRaises(ValueError):
             avatar.render(s, [(0,0,"url(https://example.com)",255)], "dark")
@@ -100,3 +100,22 @@ class AvatarTests(unittest.TestCase):
         self.assertIn("avatar-compact-dark-static.svg", out["preview.html"])
         self.assertIn("DEMO SAMPLE", out["avatar-dark.svg"])
         self.assertIn("Illustrative fixture.", out["avatar-dark.svg"])
+
+    def test_shapes(self):
+        for shape, count in (("circle",1672),("square",2304)):
+            dots = avatar.sample_avatar(png(),shape)
+            self.assertEqual(len(dots),count)
+        rounded = avatar.sample_avatar(png(),"rounded")
+        self.assertTrue(1672 < len(rounded) < 2304)
+        for shape in avatar.SHAPES:
+            dots = avatar.fixture_pixels(shape)
+            dots = tuple((x,y,f"#{i:06x}",128) for i,(x,y,_,_) in enumerate(dots))
+            for theme in motion.PALETTES:
+                for compact in (False,True):
+                    for animated in (False,True):
+                        svg=avatar.render({"login":"axrobert","demo":False},dots,theme,animated,compact,shape)
+                        motion.validate(svg)
+                        self.assertLess(len(svg.encode()),250000)
+                        self.assertEqual(svg.count("<circle "),len(dots))
+        with self.assertRaises(ValueError):
+            avatar.sample_avatar(png(),"invalid")

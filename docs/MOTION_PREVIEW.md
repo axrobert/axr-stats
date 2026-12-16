@@ -140,3 +140,7 @@ external assets or scripts are added. Reduced motion keeps the static image.
 Browser QA seeks through both directions and the second cycle, saves three
 phase screenshots, and verifies the settled layer. The existing size cap,
 static variants, public data filtering and gallery verification are retained.
+
+## v0.3.6 — selectable avatar crop
+
+Use `--avatar-shape circle|square|rounded` to select the main avatar; circle remains default. `--avatar-variants` exports all three in both themes, sizes and motion modes. Square preserves all 2304 samples for opaque images. One particle layer avoids duplicate geometry; transforms are suppressed by reduced-motion CSS. The gallery exposes direct links for each crop. No interactive selector is installed in the official README or existing AXR customizer.

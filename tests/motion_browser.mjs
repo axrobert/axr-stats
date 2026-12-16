@@ -42,45 +42,26 @@ try {
     assert.deepEqual(bad, [], name);
     await page.close();
   }
-  // Particle transforms and final opacity must really change in Chromium.
-  const avatarPage = await browser.newPage({ reducedMotion: "no-preference", viewport: {width:620,height:196} });
-  await avatarPage.goto("http://127.0.0.1:8766/avatar-dark.svg");
-  const state = await avatarPage.evaluate(async () => {
-    const root = document.documentElement;
-    root.pauseAnimations();
-    const particle = document.querySelector("#portrait-motion circle");
-    if (document.querySelectorAll("#portrait-final circle").length !== 1672) throw new Error("Expected 48x48 circular sample");
-    if (document.querySelectorAll("#portrait-motion animateTransform").length > 36) throw new Error("Too many animation timelines");
-    const end = document.querySelector("#portrait-final circle");
-    const at = async (time) => {
-      root.setCurrentTime(time);
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      const m = particle.getCTM(), f = end.getCTM();
-      return {distance: Math.hypot(m.e-f.e, m.f-f.f), finalOpacity: Number(getComputedStyle(end.parentElement).opacity)};
-    };
-    return [await at(.1), await at(3), await at(10.8), await at(12.1)];
-  });
-  assert.ok(state[0].distance > 1 && state[0].finalOpacity < .01, JSON.stringify(state));
-  assert.ok(state[1].distance < .1 && state[1].finalOpacity > .99, JSON.stringify(state));
-  assert.ok(state[2].distance > 1 && state[2].finalOpacity < .01, JSON.stringify(state));
-  assert.ok(Math.abs(state[0].distance-state[3].distance)<.2 && state[3].finalOpacity < .01, JSON.stringify(state));
-  await avatarPage.evaluate(() => document.documentElement.setCurrentTime(4));
-  await avatarPage.screenshot({path:"motion-screenshots/avatar-assembled.png"});
-  await avatarPage.evaluate(() => document.documentElement.setCurrentTime(.7));
-  await avatarPage.screenshot({path:"motion-screenshots/avatar-forming.png"});
-  await avatarPage.evaluate(() => document.documentElement.setCurrentTime(10.8));
-  await avatarPage.screenshot({path:"motion-screenshots/avatar-dispersing.png"});
-  await avatarPage.emulateMedia({ reducedMotion: "reduce" });
-  await avatarPage.reload();
-  const reduced = await avatarPage.evaluate(() => ({
-    motion: getComputedStyle(document.querySelector("#portrait-motion")).display,
-    final: Number(getComputedStyle(document.querySelector("#portrait-final")).opacity)
-  }));
-  assert.equal(reduced.motion, "none");
-  assert.equal(reduced.final, 1);
-  await avatarPage.goto("http://127.0.0.1:8766/avatar-dark-static.svg");
-  assert.equal(await avatarPage.locator("animate, animateTransform").count(), 0);
-  await avatarPage.close();
+  for (const shape of ["circle","square","rounded"]) {
+    const page = await browser.newPage({reducedMotion:"no-preference"});
+    await page.goto("http://127.0.0.1:8766/avatar-"+shape+"-dark.svg");
+    const state = await page.evaluate(async () => {
+      const root=document.documentElement; root.pauseAnimations();
+      const dots=document.querySelectorAll("#portrait-final circle");
+      const track=document.querySelector(".particle-cohort");
+      const at=async(t)=>{root.setCurrentTime(t);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const m=track.getCTM();return Math.hypot(m.e,m.f)};
+      return {count:dots.length, times:[await at(.1),await at(4),await at(10.8),await at(12.1)]};
+    });
+    assert.ok(shape==="circle"?state.count===1672:shape==="square"?state.count===2304:state.count>1672&&state.count<2304);
+    assert.ok(state.times[0]>1&&state.times[1]<.1&&state.times[2]>1&&Math.abs(state.times[0]-state.times[3])<.2,JSON.stringify(state));
+    await page.screenshot({path:"motion-screenshots/avatar-"+shape+".png"});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.reload();
+    assert.equal(await page.locator(".particle-cohort").first().evaluate(e=>getComputedStyle(e).transform),"none");
+    await page.goto("http://127.0.0.1:8766/avatar-"+shape+"-dark-static.svg");
+    assert.equal(await page.locator("animate,animateTransform").count(),0);
+    await page.close();
+  }
   // In an SVG document, finite SMIL animation must really change a data-driven
   // overlay; static files must not contain animation elements at all.
   const page = await browser.newPage({ reducedMotion: "no-preference" });
