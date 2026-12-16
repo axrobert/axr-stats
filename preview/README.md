@@ -1,8 +1,8 @@
 # AXR Motion — Visual Lab
 
-v0.3.4 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49682718566) · [Código](https://github.com/axrobert/axr-stats/commit/57ba5bf45c81cfdc705f675f5577c46ae48381db).
+v0.3.5 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49683312443) · [Código](https://github.com/axrobert/axr-stats/commit/a5dec7452992b373b8497b1b149aa57093512ae5).
 
-Dados públicos de @axrobert. Atualização após validação de alterações no motor; não é streaming.
+Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estatísticas são atualizadas após validação de alterações no motor, não em streaming.
 
 <picture>
   <source media="(max-width: 480px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/avatar-compact-dark-static.svg">
