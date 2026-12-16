@@ -29,6 +29,8 @@ class GalleryTests(unittest.TestCase):
             self.assertIn("width=\"100%\"", (target/"README.md").read_text())
             self.assertIn("## Stack técnica", (target/"README.md").read_text())
             self.assertIn("Windows 10", (target/"index.html").read_text())
+            self.assertIn("## Formação e certificados", (target/"README.md").read_text())
+            self.assertIn("Kali Linux - NMap", (target/"index.html").read_text())
             before = (target/"README.md").read_bytes()
             p = source/"composition-dark.svg"
             p.write_text(p.read_text()+"\n")

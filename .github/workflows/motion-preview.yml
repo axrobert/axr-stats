@@ -4,6 +4,8 @@ on:
     paths:
       - 'src/motion.py'
       - 'src/motion_stack.py'
+      - 'src/motion_credentials.py'
+      - 'tests/test_motion_credentials.py'
       - 'tests/test_motion_stack.py'
       - 'src/motion_topology.py'
       - 'tests/test_motion_topology.py'

@@ -152,3 +152,7 @@ Use `--topology` for eight responsive language-map variants. Nodes represent eli
 ## v0.4.1 — Technical Stack Engine
 
 The gallery renders a curated catalog of 24 original profile PNG icons in five categories, with visible technology names and a responsive HTML grid. The catalog represents declared technologies, not inferred proficiency or live usage. Original URLs are retained; availability of the external images is not guaranteed by offline tests. The existing SVG security policy is unchanged. No profile README changes.
+
+## v0.4.2 — Credentials Engine
+
+Curated catalog of nine original certificate links, grouped by training area with four named institutions. Visible titles link to the original certificate destinations. No dates, hours, professional certification levels or authenticity claims are inferred. Catalog validation rejects duplicate entries and unexpected destinations. Gallery README and responsive HTML share the same catalog. The official profile remains unchanged.
