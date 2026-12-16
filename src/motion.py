@@ -283,15 +283,15 @@ def validate(svg):
             raise ValueError("Executable or linked SVG attribute")
 
 
-def preview_html(include_terrain=False, include_identity=False, include_composition=False):
+def preview_html(include_terrain=False, include_identity=False, include_composition=False, include_avatar=False):
     pictures = []
-    for card in (("composition",) if include_composition else ()) + (("identity",) if include_identity else ()) + (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
+    for card in (("avatar",) if include_avatar else ()) + (("composition",) if include_composition else ()) + (("identity",) if include_identity else ()) + (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
         mobile = ""
-        if card == "composition":
-            mobile = '''<source media="(max-width: 480px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="composition-compact-dark-static.svg">
-<source media="(max-width: 480px) and (prefers-reduced-motion: reduce)" srcset="composition-compact-light-static.svg">
-<source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="composition-compact-dark.svg">
-<source media="(max-width: 480px)" srcset="composition-compact-light.svg">
+        if card in ("composition", "avatar"):
+            mobile = f'''<source media="(max-width: 480px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{card}-compact-dark-static.svg">
+<source media="(max-width: 480px) and (prefers-reduced-motion: reduce)" srcset="{card}-compact-light-static.svg">
+<source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="{card}-compact-dark.svg">
+<source media="(max-width: 480px)" srcset="{card}-compact-light.svg">
 '''
         pictures.append(f'''<picture>
 {mobile}<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{card}-dark-static.svg">
@@ -309,7 +309,7 @@ main{max-width:920px;margin:auto}img{display:block;width:100%;height:auto;margin
 ''' + "\n".join(pictures) + "</main></body></html>"
 
 
-def generate(s, calendar=None, identity_enabled=False, composition_enabled=False):
+def generate(s, calendar=None, identity_enabled=False, composition_enabled=False, avatar_pixels=None):
     output = {}
     for theme in PALETTES:
         for name, renderer in (("atlas", atlas), ("activity", activity)):
@@ -348,7 +348,16 @@ def generate(s, calendar=None, identity_enabled=False, composition_enabled=False
                 compact_svg = composition(s, calendar, theme, animated, compact=True)
                 validate(compact_svg)
                 output[compact_name] = compact_svg
-    output["preview.html"] = preview_html(calendar is not None, identity_enabled, composition_enabled)
+    if avatar_pixels is not None:
+        from motion_avatar import render
+        for theme in PALETTES:
+            for animated in (True, False):
+                for compact in (False, True):
+                    name = "avatar" + ("-compact" if compact else "") + f"-{theme}" + ("" if animated else "-static") + ".svg"
+                    svg = render(s, avatar_pixels, theme, animated, compact)
+                    validate(svg)
+                    output[name] = svg
+    output["preview.html"] = preview_html(calendar is not None, identity_enabled, composition_enabled, avatar_pixels is not None)
     return output
 
 
@@ -370,6 +379,7 @@ def main():
     parser.add_argument("--commit-terrain", action="store_true", help="Add public-only GraphQL commit terrain (requires token in live mode)")
     parser.add_argument("--identity", action="store_true", help="Add procedural typographic identity")
     parser.add_argument("--composition", action="store_true", help="Add compact integrated profile composition")
+    parser.add_argument("--avatar", action="store_true", help="Add public avatar particle reconstruction (Pillow required)")
     args = parser.parse_args()
     try:
         login = checked_login(args.login)
@@ -388,7 +398,11 @@ def main():
             from motion_calendar import fixture, parse_response, query_public_commits
             calendar = (parse_response(login, fixture(login), now, demo=True) if args.fixture
                         else query_public_commits(login, now, os.environ.get("GITHUB_TOKEN")))
-        files = generate(snapshot, calendar, args.identity, args.composition)
+        pixels = None
+        if args.avatar:
+            from motion_avatar import fixture_pixels, public_avatar
+            pixels = fixture_pixels() if args.fixture else public_avatar(login, os.environ.get("GITHUB_TOKEN"))
+        files = generate(snapshot, calendar, args.identity, args.composition, pixels)
         publish(files, args.output)
     except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(1, "AXR Motion: generation failed (" + type(exc).__name__ + "); existing files not intentionally replaced.\n")

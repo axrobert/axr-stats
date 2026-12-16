@@ -90,3 +90,27 @@ never writes to main or to the profile repository. PR runs remain read-only.
 Automatic refresh is tied to development pushes for now; no scheduled polling
 is installed on the default branch. Actual GitHub media selection still needs
 browser verification; direct compact and static links are provided.
+
+## v0.3.3 — Avatar Particle Engine
+
+Run with `--avatar` (alongside `--identity --composition --commit-terrain`) to
+add a responsive portrait header. The image is fetched from GitHub's public
+avatar CDN using the ID returned by its public user endpoint. An API token is
+never forwarded to the image host; redirects are rejected. The bounded raster
+is sampled to a 24×24 grid with a circular crop, retaining its sampled RGB and
+alpha values. No generated portrait, external image dependency or JavaScript is
+embedded in the resulting SVGs. Animated avatars use the first frame.
+
+Particles assemble once over two seconds with deterministic seeded positions,
+easing and staggered timing. The static image uses exactly the same final
+particles. Reduced-motion media rules preserve the static portrait. The
+fixture uses a geometric test pattern and is visibly marked as a demo; no
+fixture is published. Errors in the real avatar fetch stop the gallery sync
+and preserve the previous approved version. The existing pinned Pillow
+runtime dependency is reused. With all modules enabled there are 32 SVGs,
+including compact and wide portraits and static versions.
+
+Browser QA verifies transforms, final opacity, responsive picture selection,
+text bounds and reduced motion. GitHub's own image proxy may still treat
+animation/media conditions differently; direct static and compact links are
+available in the gallery. No official profile or WakaTime files are changed.

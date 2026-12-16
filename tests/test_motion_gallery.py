@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import motion
 import motion_calendar as cal
+from motion_avatar import fixture_pixels
 import motion_gallery as gallery
 
 class GalleryTests(unittest.TestCase):
@@ -18,13 +19,13 @@ class GalleryTests(unittest.TestCase):
         now = dt.datetime(2026, 12, 15, 12, tzinfo=dt.timezone.utc)
         s = motion.normalize("axrobert", [], [], now)
         c = cal.parse_response("axrobert", {"data": {"user": {"login": "axrobert", "contributionsCollection": {"commitContributionsByRepository": []}}}}, now)
-        files = motion.generate(s, c, True, True)
+        files = motion.generate(s, c, True, True, fixture_pixels())
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"GITHUB_SHA": "a"*40, "GITHUB_RUN_ID": "123"}):
             source, target = Path(tmp)/"source", Path(tmp)/"target"
             motion.publish(files, source)
             gallery.pack(source)
             gallery.publish(source, target)
-            self.assertEqual(len(list((target/"assets").glob("*.svg"))), 24)
+            self.assertEqual(len(list((target/"assets").glob("*.svg"))), 32)
             self.assertIn("width=\"100%\"", (target/"README.md").read_text())
             before = (target/"README.md").read_bytes()
             p = source/"composition-dark.svg"
@@ -38,6 +39,6 @@ class GalleryTests(unittest.TestCase):
         c = cal.parse_response("axrobert", cal.fixture("axrobert"), now, demo=True)
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"GITHUB_SHA": "a"*40, "GITHUB_RUN_ID": "123"}):
             p = Path(tmp)
-            motion.publish(motion.generate(s,c,True,True), p)
+            motion.publish(motion.generate(s,c,True,True,fixture_pixels()), p)
             with self.assertRaises(ValueError):
                 gallery.pack(p)

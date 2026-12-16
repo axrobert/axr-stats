@@ -12,9 +12,9 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import motion
 
-CARDS = ("composition", "identity", "atlas", "activity", "terrain")
+CARDS = ("avatar", "composition", "identity", "atlas", "activity", "terrain")
 NAMES = tuple(f"{name}-{theme}{suffix}.svg"
-              for name in (*CARDS, "composition-compact")
+              for name in (*CARDS, "composition-compact", "avatar-compact")
               for theme in ("dark", "light") for suffix in ("", "-static"))
 
 
@@ -54,12 +54,12 @@ def checked_assets(root):
 
 def picture(name, prefix="assets/"):
     variants = []
-    if name == "composition":
+    if name in ("composition", "avatar"):
         for condition, suffix in (
             (" and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)", "dark-static"),
             (" and (prefers-reduced-motion: reduce)", "light-static"),
             (" and (prefers-color-scheme: dark)", "dark"), ("", "light")):
-            variants.append(f'<source media="(max-width: 480px){condition}" srcset="{prefix}composition-compact-{suffix}.svg">')
+            variants.append(f'<source media="(max-width: 480px){condition}" srcset="{prefix}{name}-compact-{suffix}.svg">')
     variants += [
         f'<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{prefix}{name}-dark-static.svg">',
         f'<source media="(prefers-reduced-motion: reduce)" srcset="{prefix}{name}-light-static.svg">',
@@ -83,9 +83,9 @@ def publish(root, dest):
     if manifest["source"] != sha or manifest["run"] != run or manifest["sha256"] != {name: digest(data) for name, data in assets.items()}:
         raise ValueError("Manifest mismatch; gallery unchanged")
     date = dt.date.fromisoformat(manifest["generated_utc"]).isoformat()
-    desc = f"v0.3.2 · {date} UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/{run}) · [Código](https://github.com/axrobert/axr-stats/commit/{sha})."
-    readme = "# AXR Motion — Visual Lab\n\n" + desc + "\n\nDados públicos de @axrobert. Atualização após validação de alterações no motor; não é streaming.\n\n" + picture("composition") + "\n\n[Compacto escuro](assets/composition-compact-dark.svg) · [Compacto claro](assets/composition-compact-light.svg) · [Estático escuro](assets/composition-dark-static.svg) · [Estático claro](assets/composition-light-static.svg)\n\n## Componentes independentes\n\n"
-    for name in CARDS[1:]:
+    desc = f"v0.3.3 · {date} UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/{run}) · [Código](https://github.com/axrobert/axr-stats/commit/{sha})."
+    readme = "# AXR Motion — Visual Lab\n\n" + desc + "\n\nDados públicos de @axrobert. Atualização após validação de alterações no motor; não é streaming.\n\n" + picture("avatar") + "\n\n[Avatar estático escuro](assets/avatar-dark-static.svg) · [Avatar estático claro](assets/avatar-light-static.svg) · [Avatar compacto](assets/avatar-compact-dark.svg)\n\n" + picture("composition") + "\n\n[Compacto escuro](assets/composition-compact-dark.svg) · [Compacto claro](assets/composition-compact-light.svg) · [Estático escuro](assets/composition-dark-static.svg) · [Estático claro](assets/composition-light-static.svg)\n\n## Componentes independentes\n\n"
+    for name in CARDS[2:]:
         readme += f"### {name.title()}\n\n" + picture(name) + f"\n\n[Estático escuro](assets/{name}-dark-static.svg) · [Estático claro](assets/{name}-light-static.svg)\n\n"
     readme += "[PR #27](https://github.com/axrobert/axr-stats/pull/27)\n"
     page = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AXR Motion</title><style>:root{color-scheme:light dark}body{margin:0;padding:16px 12px;font:16px system-ui;background:Canvas;color:CanvasText}main{max-width:920px;margin:auto}img{display:block;width:100%;height:auto;margin:14px 0}</style><main><h1>AXR Motion</h1><p>Snapshot público: ' + date + ' UTC.</p>' + "\n".join(picture(name) for name in CARDS) + "</main></html>"
