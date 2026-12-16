@@ -1,6 +1,6 @@
 # AXR Motion — Visual Lab
 
-v0.3.6 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49685151864) · [Código](https://github.com/axrobert/axr-stats/commit/ada7abec9f32619bda09aba0c748110d43b6fc79).
+v0.4 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49685840871) · [Código](https://github.com/axrobert/axr-stats/commit/1f475d5600dd9eabb8b7b5327db7b606383f0b36).
 
 Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estatísticas são atualizadas após validação de alterações no motor, não em streaming.
 
@@ -39,6 +39,21 @@ Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estat�
 **Square** · [Animado escuro](assets/avatar-square-dark.svg) · [Animado claro](assets/avatar-square-light.svg) · [Estático](assets/avatar-square-dark-static.svg) · [Compacto](assets/avatar-square-compact-dark.svg)
 
 **Rounded** · [Animado escuro](assets/avatar-rounded-dark.svg) · [Animado claro](assets/avatar-rounded-light.svg) · [Estático](assets/avatar-rounded-dark-static.svg) · [Compacto](assets/avatar-rounded-compact-dark.svg)
+
+### Topology
+
+<picture>
+  <source media="(max-width: 480px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/topology-compact-dark-static.svg">
+  <source media="(max-width: 480px) and (prefers-reduced-motion: reduce)" srcset="assets/topology-compact-light-static.svg">
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/topology-compact-dark.svg">
+  <source media="(max-width: 480px)" srcset="assets/topology-compact-light.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/topology-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/topology-light-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/topology-dark.svg">
+  <img src="assets/topology-light.svg" width="100%" alt="AXR topology — public GitHub data">
+</picture>
+
+[Estático escuro](assets/topology-dark-static.svg) · [Estático claro](assets/topology-light-static.svg)
 
 ### Identity
 

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 362" width="360" height="362" role="img" aria-labelledby="title desc">
+<title id="title">Repository topology — @axrobert</title><desc id="desc">31 public repositories. Nodes grouped by GitHub primary language; lines are membership, not dependencies. Pulses represent observed public pushes.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>
+<rect width="360" height="362" rx="0" fill="#f8f8f7"/>
+<g fill="#17181c">
+<text x="16" y="29" font-size="12" font-weight="700" text-anchor="start" fill="#a71736" class="mono">REPOSITORY TOPOLOGY</text>
+<text x="344" y="29" font-size="11" font-weight="400" text-anchor="end" fill="#565a64" class="mono">12-16 UTC</text>
+<text x="16" y="66" font-size="30" font-weight="700" text-anchor="start" fill="#17181c" class="mono">31</text>
+<text x="101" y="65" font-size="11" font-weight="400" text-anchor="start" fill="#565a64" class="mono">OWNED PUBLIC REPOS</text>
+<path d="M16 82H344" stroke="#d8d9dc" stroke-width="1"/>
+<text x="16" y="106" font-size="12" font-weight="550" text-anchor="start" fill="#17181c">Not classified</text>
+<text x="344" y="106" font-size="12" font-weight="400" text-anchor="end" fill="#565a64" class="mono">22</text>
+<path d="M152 102H292" stroke="#d8d9dc" stroke-width="1"/>
+<circle cx="152" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>certificates · non-fork · 0 observed pushes</title></circle>
+<circle cx="172" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>design · non-fork · 0 observed pushes</title></circle>
+<circle cx="192" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>Estante · non-fork · 0 observed pushes</title></circle>
+<circle cx="212" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>flashcards · non-fork · 0 observed pushes</title></circle>
+<circle cx="232" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>Harlocks · non-fork · 0 observed pushes</title></circle>
+<circle cx="252" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>icons · non-fork · 0 observed pushes</title></circle>
+<circle cx="272" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>keypirinha · non-fork · 0 observed pushes</title></circle>
+<circle cx="292" cy="102" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>MinitBar · non-fork · 0 observed pushes</title></circle>
+<path d="M152 122H292" stroke="#d8d9dc" stroke-width="1"/>
+<circle cx="152" cy="122" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>polyglot-journey · non-fork · 0 observed pushes</title></circle>
+<circle cx="172" cy="122" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>sacrum · non-fork · 0 observed pushes</title></circle>
+<circle cx="192" cy="122" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>skills-introduction-to-github · non-fork · 0 observed pushes</title></circle>
+<circle cx="212" cy="122" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>vps · non-fork · 0 observed pushes</title></circle>
+<circle cx="232" cy="122" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>workouts · non-fork · 0 observed pushes</title></circle>
+<circle cx="252" cy="122" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>BASE-EFI-AMD-RYZEN-THREADRIPPER-PUBLIC · fork · 0 observed pushes</title></circle>
+<circle cx="272" cy="122" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>CKFlip3D · fork · 0 observed pushes</title></circle>
+<circle cx="292" cy="122" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>OBLITERATUS · fork · 0 observed pushes</title></circle>
+<path d="M152 142H252" stroke="#d8d9dc" stroke-width="1"/>
+<circle cx="152" cy="142" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>python-stopwatch2-1 · fork · 0 observed pushes</title></circle>
+<circle cx="172" cy="142" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>rea · fork · 0 observed pushes</title></circle>
+<circle cx="192" cy="142" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>rustyfiles · fork · 0 observed pushes</title></circle>
+<circle cx="212" cy="142" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>socialemperors · fork · 0 observed pushes</title></circle>
+<circle cx="232" cy="142" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>TheGreatWall · fork · 0 observed pushes</title></circle>
+<circle cx="252" cy="142" r="4.5" fill="#f8f8f7" stroke="#a71736" stroke-width="1.3"><title>workload · fork · 0 observed pushes</title></circle>
+<text x="16" y="178" font-size="12" font-weight="550" text-anchor="start" fill="#17181c">Shell</text>
+<text x="344" y="178" font-size="12" font-weight="400" text-anchor="end" fill="#565a64" class="mono">4</text>
+<path d="M152 174H212" stroke="#d8d9dc" stroke-width="1"/>
+<circle cx="152" cy="174" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>akfetch · non-fork · 0 observed pushes</title></circle>
+<circle cx="172" cy="174" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>bash · non-fork · 0 observed pushes</title></circle>
+<circle cx="192" cy="174" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>dotfiles · non-fork · 0 observed pushes</title></circle>
+<circle cx="212" cy="174" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>myteste · non-fork · 0 observed pushes</title></circle>
+<text x="16" y="212" font-size="12" font-weight="550" text-anchor="start" fill="#17181c">Dockerfile</text>
+<text x="344" y="212" font-size="12" font-weight="400" text-anchor="end" fill="#565a64" class="mono">2</text>
+<path d="M152 208H172" stroke="#d8d9dc" stroke-width="1"/>
+<circle cx="152" cy="208" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>docker · non-fork · 0 observed pushes</title></circle>
+<circle cx="172" cy="208" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>seven · non-fork · 0 observed pushes</title></circle>
+<text x="16" y="246" font-size="12" font-weight="550" text-anchor="start" fill="#17181c">Python</text>
+<text x="344" y="246" font-size="12" font-weight="400" text-anchor="end" fill="#565a64" class="mono">2</text>
+<path d="M152 242H172" stroke="#d8d9dc" stroke-width="1"/>
+<circle cx="152" cy="242" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>axr-stats · non-fork · 1 observed pushes</title></circle>
+<circle cx="172" cy="242" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>axrobert · non-fork · 0 observed pushes</title></circle>
+<text x="16" y="280" font-size="12" font-weight="550" text-anchor="start" fill="#17181c">HTML</text>
+<text x="344" y="280" font-size="12" font-weight="400" text-anchor="end" fill="#565a64" class="mono">1</text>
+<path d="M152 276H152" stroke="#d8d9dc" stroke-width="1"/>
+<circle cx="152" cy="276" r="4.5" fill="#a71736" stroke="#a71736" stroke-width="1.3"><title>harlocks.github.io · non-fork · 0 observed pushes</title></circle>
+<path d="M16 315H344" stroke="#d8d9dc" stroke-width="1"/>
+<text x="16" y="330" font-size="11" font-weight="400" text-anchor="start" fill="#565a64">Solid: non-fork / hollow: fork / muted: archived</text>
+<text x="16" y="350" font-size="10" font-weight="400" text-anchor="start" fill="#565a64" class="mono">Language groups; pulses = observed pushes</text>
+</g></svg>
