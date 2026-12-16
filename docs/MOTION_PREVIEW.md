@@ -148,3 +148,7 @@ Use `--avatar-shape circle|square|rounded` to select the main avatar; circle rem
 ## v0.4 — Repository topology
 
 Use `--topology` for eight responsive language-map variants. Nodes represent eligible owned public repositories, with a cap of 72 visible nodes and seven language lanes. Totals include omitted nodes. Hollow nodes are forks; muted nodes are archived. Pulses indicate observed public push events, not commits. Connections are language membership, never inferred dependencies. Existing avatar variants remain unchanged.
+
+## v0.4.1 — Technical Stack Engine
+
+The gallery renders a curated catalog of 24 original profile PNG icons in five categories, with visible technology names and a responsive HTML grid. The catalog represents declared technologies, not inferred proficiency or live usage. Original URLs are retained; availability of the external images is not guaranteed by offline tests. The existing SVG security policy is unchanged. No profile README changes.

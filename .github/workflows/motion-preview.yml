@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'src/motion.py'
+      - 'src/motion_stack.py'
+      - 'tests/test_motion_stack.py'
       - 'src/motion_topology.py'
       - 'tests/test_motion_topology.py'
       - 'src/motion_avatar.py'

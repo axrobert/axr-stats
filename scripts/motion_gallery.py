@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import motion
+import motion_stack
 
 CARDS = ("avatar", "composition", "topology", "identity", "atlas", "activity", "terrain")
 NAMES = tuple(f"{name}-{theme}{suffix}.svg"
@@ -83,15 +84,17 @@ def publish(root, dest):
     if manifest["source"] != sha or manifest["run"] != run or manifest["sha256"] != {name: digest(data) for name, data in assets.items()}:
         raise ValueError("Manifest mismatch; gallery unchanged")
     date = dt.date.fromisoformat(manifest["generated_utc"]).isoformat()
-    desc = f"v0.4 · {date} UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/{run}) · [Código](https://github.com/axrobert/axr-stats/commit/{sha})."
+    desc = f"v0.4.1 · {date} UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/{run}) · [Código](https://github.com/axrobert/axr-stats/commit/{sha})."
     readme = "# AXR Motion — Visual Lab\n\n" + desc + "\n\nDados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estatísticas são atualizadas após validação de alterações no motor, não em streaming.\n\n" + picture("avatar") + "\n\n[Avatar estático escuro](assets/avatar-dark-static.svg) · [Avatar estático claro](assets/avatar-light-static.svg) · [Avatar compacto](assets/avatar-compact-dark.svg)\n\n" + picture("composition") + "\n\n[Compacto escuro](assets/composition-compact-dark.svg) · [Compacto claro](assets/composition-compact-light.svg) · [Estático escuro](assets/composition-dark-static.svg) · [Estático claro](assets/composition-light-static.svg)\n\n## Componentes independentes\n\n"
     readme += "### Formatos do avatar\n\n".replace("\\n","\n")
     for shape in ("circle", "square", "rounded"):
         readme += f"**{shape.title()}** · [Animado escuro](assets/avatar-{shape}-dark.svg) · [Animado claro](assets/avatar-{shape}-light.svg) · [Estático](assets/avatar-{shape}-dark-static.svg) · [Compacto](assets/avatar-{shape}-compact-dark.svg)\n\n"
     for name in CARDS[2:]:
         readme += f"### {name.title()}\n\n" + picture(name) + f"\n\n[Estático escuro](assets/{name}-dark-static.svg) · [Estático claro](assets/{name}-light-static.svg)\n\n"
+    readme += motion_stack.markdown() + "\n\n"
     readme += "[PR #27](https://github.com/axrobert/axr-stats/pull/27)\n"
-    page = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AXR Motion</title><style>:root{color-scheme:light dark}body{margin:0;padding:16px 12px;font:16px system-ui;background:Canvas;color:CanvasText}main{max-width:920px;margin:auto}img{display:block;width:100%;height:auto;margin:14px 0}</style><main><h1>AXR Motion</h1><p>Snapshot público: ' + date + ' UTC.</p>' + "\n".join(picture(name) for name in CARDS) + "</main></html>"
+    page = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AXR Motion</title><style>:root{color-scheme:light dark}body{margin:0;padding:16px 12px;font:16px system-ui;background:Canvas;color:CanvasText}main{max-width:920px;margin:auto}img{display:block;width:100%;height:auto;margin:14px 0}</style><main><h1>AXR Motion</h1><p>Snapshot público: ' + date + ' UTC.</p>' + "\n".join(picture(name) for name in CARDS) + motion_stack.webpage() + "</main></html>"
+    page = page.replace("</style>", motion_stack.CSS + "</style>", 1)
     # Every check above happens before the first write. The workflow stages
     # these files in a single non-force Git commit after this function succeeds.
     (dest / "assets").mkdir(parents=True, exist_ok=True)

@@ -27,6 +27,8 @@ class GalleryTests(unittest.TestCase):
             gallery.publish(source, target)
             self.assertEqual(len(list((target/"assets").glob("*.svg"))), 64)
             self.assertIn("width=\"100%\"", (target/"README.md").read_text())
+            self.assertIn("## Stack técnica", (target/"README.md").read_text())
+            self.assertIn("Windows 10", (target/"index.html").read_text())
             before = (target/"README.md").read_bytes()
             p = source/"composition-dark.svg"
             p.write_text(p.read_text()+"\n")
