@@ -1,6 +1,6 @@
 # AXR Motion — Visual Lab
 
-v0.4.1 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49690465295) · [Código](https://github.com/axrobert/axr-stats/commit/059b6a794a97169fdb54c59620dc67fad18d47e0).
+v0.4.2 · 2026-12-16 UTC · [Execução validada](https://github.com/axrobert/axr-stats/actions/runs/49693570969) · [Código](https://github.com/axrobert/axr-stats/commit/8d33c74c2f2af3b3297b5a3c16d3de2b03e1e1f7).
 
 Dados públicos de @axrobert. O avatar repete um ciclo de 12 segundos; as estatísticas são atualizadas após validação de alterações no motor, não em streaming.
 
@@ -132,6 +132,35 @@ Git · Github · Markdown · Figma
 <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Arch%20Linux%20-%20V3.png?raw=true" width="46" alt="Arch Linux" title="Arch Linux"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Debian%20-%20V3.png?raw=true" width="46" alt="Debian" title="Debian"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/CentOS%20-%20V3.png?raw=true" width="46" alt="CentOS" title="CentOS"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/RedHat%20-%20V3.png?raw=true" width="46" alt="Redhat" title="Redhat"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Ubuntu%20-%20V3.png?raw=true" width="46" alt="Ubuntu" title="Ubuntu"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/MacOS%20Sonoma%20-%20V3.png?raw=true" width="46" alt="MacOS Sonoma" title="MacOS Sonoma"> <img src="https://github.com/Harlocks/design/blob/main/assets/figma/stacks/v3/Win10%20-%20V3.png?raw=true" width="46" alt="Windows 10" title="Windows 10">
 
 Arch Linux · Debian · CentOS · Redhat · Ubuntu · MacOS Sonoma · Windows 10
+
+
+## Formação e certificados
+
+9 registros de cursos e certificados provenientes do perfil original. Os links permitem consultar os documentos; a autenticidade e a validade não foram auditadas.
+
+### Linux, infraestrutura e DevOps
+
+| Curso | Instituição |
+| --- | --- |
+| [4Linux - 701 Linux Fundamentals](https://aia.4linux.com.br/pluginfile.php/1/tool_certificate/issues/1669678508/1367924847ER.pdf) | 4Linux |
+| [4Linux - 702 Linux Essentials](https://aia.4linux.com.br/pluginfile.php/1/tool_certificate/issues/1675391171/1810068390ER.pdf) | 4Linux |
+| [4Linux - 538 Containers Fundamentals](https://aia.4linux.com.br/pluginfile.php/1/tool_certificate/issues/1676249944/1781286897ER.pdf) | 4Linux |
+| [Docker para Desenvolvedores - com Docker Swarm e Kubernetes](https://www.udemy.com/certificate/UC-617eb56e-2a47-4315-ae81-f21d7c7c11d6/) | Udemy |
+| [Computação em Nuvem AWS - 2019](https://www.udemy.com/certificate/UC-BQ9AEU2Z/) | Udemy |
+
+### Programação, dados e versionamento
+
+| Curso | Instituição |
+| --- | --- |
+| [Fundamentos da Programação](https://www.linkedin.com/learning/certificates/504f4d9f40072b744092bb6c2950823c9a445bd505361a698ef34e99055a8a36) | LinkedIn Learning |
+| [SQL - MySQL do Básico ao avançado](https://www.udemy.com/certificate/UC-aa4e9467-d4f2-4b8a-86dd-a66195db4539/) | Udemy |
+| [Dio - Primeiros passos com Git e Github](https://github.com/Harlocks/certificates/blob/main/certificates/Dio%20-%20Primeiros%20passos%20com%20Git%20e%20Github.pdf) | DIO |
+
+### Segurança e redes
+
+| Curso | Instituição |
+| --- | --- |
+| [Kali Linux - NMap (Hacking Pentest)](https://www.udemy.com/certificate/UC-e8b41492-3cd0-46c1-b856-0f735d019834/) | Udemy |
 
 
 [PR #27](https://github.com/axrobert/axr-stats/pull/27)
