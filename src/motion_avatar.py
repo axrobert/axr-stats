@@ -1,4 +1,4 @@
-"""AXR Motion v0.3.4: finite particle reconstruction of the public GitHub avatar.
+"""AXR Motion v0.3.5: seamless particle reconstruction of the public GitHub avatar.
 
 No third-party image services, generated faces, external SVG resources or JS.
 Pillow decodes the bounded raster; the SVG uses only sampled, colored circles.
@@ -20,7 +20,9 @@ TILE = 8
 MAX_GROUPS = (GRID // TILE)**2
 MAX_AVATAR_BYTES = 2_000_000
 MAX_EDGE = 1024
-DURATION = 2.0
+DURATION = 12
+HOLD_START = .20
+HOLD_END = .76
 COLOR = re.compile(r"#[0-9a-f]{6}")
 
 
@@ -37,7 +39,7 @@ def read_bounded(request, limit):
 
 def public_avatar(login, token=None, reader=read_bounded):
     login = motion.checked_login(login)
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "AXR-Motion/0.3.4",
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "AXR-Motion/0.3.5",
                "X-GitHub-Api-Version": "2022-11-28"}
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -52,7 +54,7 @@ def public_avatar(login, token=None, reader=read_bounded):
     # avatar_url field. The API credential must not reach the image host.
     image_req = urllib.request.Request(
         f"https://avatars.githubusercontent.com/u/{user_id}?s=160&v=4",
-        headers={"Accept": "image/png,image/jpeg,image/webp", "User-Agent": "AXR-Motion/0.3.4"})
+        headers={"Accept": "image/png,image/jpeg,image/webp", "User-Agent": "AXR-Motion/0.3.5"})
     return sample_avatar(reader(image_req, MAX_AVATAR_BYTES))
 
 
@@ -135,7 +137,7 @@ def render(s, pixels, theme, animated=True, compact=False):
     # Static final layer remains visible even if SMIL is unsupported.
     p.append('<g id="portrait-final" opacity="1">')
     if animated:
-        p.append('<animate attributeName="opacity" values="0;0;1" keyTimes="0;.88;1" dur="2s" fill="freeze"/>')
+        p.append('<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.20;.76;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>')
     # Reuse exactly the same circle markup in both layers. Omit opaque alpha
     # attributes, round positions to 0.1 logical pixels, and avoid whitespace
     # between circles. This leaves room for the denser sample in the 250KB cap.
@@ -143,33 +145,62 @@ def render(s, pixels, theme, animated=True, compact=False):
         col, row, color, a = point
         x, y = x0+(col+.5)*step, y0+(row+.5)*step
         alpha = "" if a == 255 else f' opacity="{a/255:.3f}"'.replace('"0.', '".')
-        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="{color}"{alpha}/>'
+        return f'<circle cx="{f"{x:.1f}".removesuffix(".0")}" cy="{f"{y:.1f}".removesuffix(".0")}" r="{radius:.2f}" fill="{color}"{alpha}/>'
 
     p.append("".join(circle(point) for point in pixels))
     p.append("</g>")
     if animated:
         p.append('<g id="portrait-motion" class="motion" opacity="0">')
-        p.append('<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.88;1" dur="2s" fill="freeze"/>')
-        # Local cohorts of 8x8 samples preserve coherent texture fragments.
-        # At most 36 SMIL transforms replace up to 1,672 individual timelines.
+        p.append('<animate attributeName="opacity" values="1;0;1;1" keyTimes="0;.20;.76;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>')
+        # Jitter the cohort boundaries deterministically so moving fragments
+        # are not a grid of visible square tiles. Keep the same 36-track cap.
         groups = {}
         for point in pixels:
             col, row = point[:2]
-            groups.setdefault((col//TILE, row//TILE), []).append(point)
+            rng = random.Random(8101+row*GRID+col)
+            gx = max(0, min(GRID//TILE-1, (col+rng.randint(-2, 2))//TILE))
+            gy = max(0, min(GRID//TILE-1, (row+rng.randint(-2, 2))//TILE))
+            groups.setdefault((gx, gy), []).append(point)
         for (gx, gy), members in sorted(groups.items()):
-            tx = x0+(gx*TILE+TILE/2)*step
-            ty = y0+(gy*TILE+TILE/2)*step
+            xs = [x0+(col+.5)*step for col, _, _, _ in members]
+            ys = [y0+(row+.5)*step for _, row, _, _ in members]
+            tx, ty = sum(xs)/len(xs), sum(ys)/len(ys)
             rng = random.Random(1709+gy*(GRID//TILE)+gx)
             angle = rng.uniform(0, math.tau)
-            distance = math.sqrt(rng.random())*portrait*.30
+            distance = math.sqrt(rng.random())*portrait*.32
             sx, sy = cx+math.cos(angle)*distance, cy+math.sin(angle)*distance
-            if math.hypot(sx-tx, sy-ty) < step*2:
-                sx, sy = 2*cx-sx, 2*cy-sy
-            if math.hypot(sx-tx, sy-ty) < step*2:
-                sx, sy = tx-step*3, ty
-            dx, dy = sx-tx, sy-ty
-            delay, dur = rng.uniform(0,.31), rng.uniform(.92,1.28)
-            p.append(f'<g transform="translate({dx:.2f} {dy:.2f})"><animateTransform attributeName="transform" type="translate" from="{dx:.2f} {dy:.2f}" to="0 0" begin="{delay:.3f}s" dur="{dur:.3f}s" calcMode="spline" keyTimes="0;1" keySplines=".2 .75 .25 1" fill="freeze"/>')
+            # Bound every keyframe to the portrait region, including its
+            # particle radius. No movement into the typography or outside SVG.
+            margin = radius+.15
+            xlo, xhi = x0+margin-min(xs), x0+portrait-margin-max(xs)
+            ylo, yhi = y0+margin-min(ys), y0+portrait-margin-max(ys)
+            def clamp(x, lo, hi):
+                return min(hi, max(lo, x))
+            def offset(x, y):
+                return (clamp(x, xlo, xhi), clamp(y, ylo, yhi))
+            dx, dy = offset(sx-tx, sy-ty)
+            if math.hypot(dx, dy) < step*2:
+                dx, dy = offset(cx-tx, cy-ty)
+            if math.hypot(dx, dy) < step*2:
+                dx, dy = offset(-step*4 if tx >= cx else step*4, -step*3 if ty >= cy else step*3)
+            # Tangential waypoint adds a curved sweep instead of a straight
+            # translation. Independent phase offsets produce staggered motion.
+            spin = -1 if (gx+gy)%2 else 1
+            mx, my = offset(.48*dx-.26*dy*spin, .48*dy+.26*dx*spin)
+            nx, ny = offset(.55*dx+.20*dy*spin, .55*dy-.20*dx*spin)
+            arrival = rng.uniform(.145, .18)
+            departure = rng.uniform(.77, .80)
+            disperse = rng.uniform(.92, .96)
+            def pair(x, y):
+                return f"{x:.1f} {y:.1f}"
+            first = pair(dx, dy)
+            values = ";".join((first, pair(mx, my), "0 0", "0 0",
+                               pair(nx, ny), first, first))
+            times = f"0;{arrival*.45:.3f};{arrival:.3f};{departure:.3f};{(departure+disperse)/2:.3f};{disperse:.3f};1"
+            # The first and last keyframes are identical. During the hold,
+            # the static layer is visible; SMIL-disabled browsers also show it.
+            splines = ".2 .65 .3 1;.2 .7 .3 1;0 0 1 1;.4 0 .65 .8;.2 .6 .3 1;0 0 1 1"
+            p.append(f'<g transform="translate({first})"><animateTransform attributeName="transform" type="translate" values="{values}" keyTimes="{times}" calcMode="spline" keySplines="{splines}" dur="{DURATION}s" repeatCount="indefinite"/>')
             p.append("".join(circle(point) for point in members))
             p.append("</g>")
         p.append("</g>")

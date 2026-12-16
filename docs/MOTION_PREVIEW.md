@@ -126,3 +126,17 @@ static portrait remains identical to the animated end state. Compact circle
 markup keeps both layers under the existing 250,000-byte SVG budget; a test
 covers dense, varied-color, semitransparent samples. The two-second one-shot
 formation, reduced-motion behavior and gallery verification are preserved.
+
+## v0.3.5 — Seamless particle choreography
+
+The chosen 48×48 resolution is unchanged. The default animation repeats every
+12 seconds: formation, an assembled hold from 2.4s to 9.12s, then staggered
+fragment dispersal and a return to the initial positions. Cohort boundaries
+are deterministically jittered to avoid rigid square fragments, with curved
+waypoints and bounded translations. All 36 or fewer motion tracks share the
+same cycle; the first and last keyframes match. The assembled hold uses the
+unchanged static portrait, avoiding a double-blended image. No flashing,
+external assets or scripts are added. Reduced motion keeps the static image.
+Browser QA seeks through both directions and the second cycle, saves three
+phase screenshots, and verifies the settled layer. The existing size cap,
+static variants, public data filtering and gallery verification are retained.

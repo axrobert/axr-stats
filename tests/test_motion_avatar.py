@@ -59,6 +59,17 @@ class AvatarTests(unittest.TestCase):
                 self.assertNotIn("<animate", static)
                 self.assertIn("<animateTransform", animated)
                 self.assertLessEqual(animated.count("<animateTransform"), 36)
+                root = ET.fromstring(animated)
+                for track in root.iter(motion.SVG_NS + "animateTransform"):
+                    values = track.attrib["values"].split(";")
+                    self.assertEqual(values[0], values[-1])
+                    self.assertEqual(values[2:4], ["0 0", "0 0"])
+                    self.assertEqual(track.attrib["dur"], "12s")
+                    self.assertEqual(track.attrib["repeatCount"], "indefinite")
+                    times = list(map(float, track.attrib["keyTimes"].split(";")))
+                    self.assertEqual(times, sorted(set(times)))
+                    self.assertEqual(len(values), len(times))
+                    self.assertEqual(len(track.attrib["keySplines"].split(";")), len(times)-1)
                 self.assertEqual(animated.count("<circle "), len(dots)*2)
                 self.assertEqual(animated, avatar.render(s, dots, theme, True, compact))
                 def final(svg):

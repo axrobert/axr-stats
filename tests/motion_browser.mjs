@@ -58,13 +58,18 @@ try {
       const m = particle.getCTM(), f = end.getCTM();
       return {distance: Math.hypot(m.e-f.e, m.f-f.f), finalOpacity: Number(getComputedStyle(end.parentElement).opacity)};
     };
-    return [await at(.1), await at(2.1)];
+    return [await at(.1), await at(3), await at(10.8), await at(12.1)];
   });
   assert.ok(state[0].distance > 1 && state[0].finalOpacity < .01, JSON.stringify(state));
   assert.ok(state[1].distance < .1 && state[1].finalOpacity > .99, JSON.stringify(state));
+  assert.ok(state[2].distance > 1 && state[2].finalOpacity < .01, JSON.stringify(state));
+  assert.ok(Math.abs(state[0].distance-state[3].distance)<.2 && state[3].finalOpacity < .01, JSON.stringify(state));
+  await avatarPage.evaluate(() => document.documentElement.setCurrentTime(4));
   await avatarPage.screenshot({path:"motion-screenshots/avatar-assembled.png"});
   await avatarPage.evaluate(() => document.documentElement.setCurrentTime(.7));
   await avatarPage.screenshot({path:"motion-screenshots/avatar-forming.png"});
+  await avatarPage.evaluate(() => document.documentElement.setCurrentTime(10.8));
+  await avatarPage.screenshot({path:"motion-screenshots/avatar-dispersing.png"});
   await avatarPage.emulateMedia({ reducedMotion: "reduce" });
   await avatarPage.reload();
   const reduced = await avatarPage.evaluate(() => ({
