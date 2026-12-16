@@ -114,3 +114,15 @@ Browser QA verifies transforms, final opacity, responsive picture selection,
 text bounds and reduced motion. GitHub's own image proxy may still treat
 animation/media conditions differently; direct static and compact links are
 available in the gallery. No official profile or WakaTime files are changed.
+
+## v0.3.4 — High-definition particles
+
+Maintainer-selected 48×48 sampling is now the default. A fully opaque circular
+crop contains exactly 1,672 particles (transparent source pixels can reduce
+that number). Both desktop and compact variants preserve sampled RGB/alpha,
+and use slightly closer spacing. Motion uses a maximum of 36 deterministic
+8×8 particle cohorts, rather than one SMIL timeline per particle. The final
+static portrait remains identical to the animated end state. Compact circle
+markup keeps both layers under the existing 250,000-byte SVG budget; a test
+covers dense, varied-color, semitransparent samples. The two-second one-shot
+formation, reduced-motion behavior and gallery verification are preserved.

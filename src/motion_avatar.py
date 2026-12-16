@@ -1,4 +1,4 @@
-"""AXR Motion v0.3.3: finite particle reconstruction of the public GitHub avatar.
+"""AXR Motion v0.3.4: finite particle reconstruction of the public GitHub avatar.
 
 No third-party image services, generated faces, external SVG resources or JS.
 Pillow decodes the bounded raster; the SVG uses only sampled, colored circles.
@@ -15,7 +15,9 @@ import urllib.request
 
 import motion
 
-GRID = 24
+GRID = 48
+TILE = 8
+MAX_GROUPS = (GRID // TILE)**2
 MAX_AVATAR_BYTES = 2_000_000
 MAX_EDGE = 1024
 DURATION = 2.0
@@ -35,7 +37,7 @@ def read_bounded(request, limit):
 
 def public_avatar(login, token=None, reader=read_bounded):
     login = motion.checked_login(login)
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "AXR-Motion/0.3.3",
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "AXR-Motion/0.3.4",
                "X-GitHub-Api-Version": "2022-11-28"}
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -50,7 +52,7 @@ def public_avatar(login, token=None, reader=read_bounded):
     # avatar_url field. The API credential must not reach the image host.
     image_req = urllib.request.Request(
         f"https://avatars.githubusercontent.com/u/{user_id}?s=160&v=4",
-        headers={"Accept": "image/png,image/jpeg,image/webp", "User-Agent": "AXR-Motion/0.3.3"})
+        headers={"Accept": "image/png,image/jpeg,image/webp", "User-Agent": "AXR-Motion/0.3.4"})
     return sample_avatar(reader(image_req, MAX_AVATAR_BYTES))
 
 
@@ -107,6 +109,8 @@ def _checked_points(pixels):
                 or not isinstance(color, str) or not COLOR.fullmatch(color)
                 or type(a) is not int or not 24 <= a <= 255 or (col, row) in seen):
             raise ValueError("Invalid particle")
+        if ((col+.5)/GRID-.5)**2 + ((row+.5)/GRID-.5)**2 > .48**2:
+            raise ValueError("Particle outside circular crop")
         seen.add((col, row))
 
 
@@ -119,7 +123,7 @@ def render(s, pixels, theme, animated=True, compact=False):
     x0, y0 = inset, (height-portrait)/2
     cx, cy = x0+portrait/2, y0+portrait/2
     step = portrait/GRID
-    radius = step*.455
+    radius = step*.48
     palette = motion.PALETTES[theme]
     bg, fg, muted, rule, accent, soft = palette
     source = "Illustrative fixture. Geometric color sample." if s["demo"] else "Reconstructed from the public GitHub avatar."
@@ -132,24 +136,42 @@ def render(s, pixels, theme, animated=True, compact=False):
     p.append('<g id="portrait-final" opacity="1">')
     if animated:
         p.append('<animate attributeName="opacity" values="0;0;1" keyTimes="0;.88;1" dur="2s" fill="freeze"/>')
-    for col, row, color, a in pixels:
+    # Reuse exactly the same circle markup in both layers. Omit opaque alpha
+    # attributes, round positions to 0.1 logical pixels, and avoid whitespace
+    # between circles. This leaves room for the denser sample in the 250KB cap.
+    def circle(point):
+        col, row, color, a = point
         x, y = x0+(col+.5)*step, y0+(row+.5)*step
-        p.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" fill="{color}" opacity="{a/255:.3f}"/>')
+        alpha = "" if a == 255 else f' opacity="{a/255:.3f}"'.replace('"0.', '".')
+        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="{color}"{alpha}/>'
+
+    p.append("".join(circle(point) for point in pixels))
     p.append("</g>")
     if animated:
         p.append('<g id="portrait-motion" class="motion" opacity="0">')
         p.append('<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.88;1" dur="2s" fill="freeze"/>')
-        for col, row, color, a in pixels:
-            x, y = x0+(col+.5)*step, y0+(row+.5)*step
-            rng = random.Random(1709+row*GRID+col)
+        # Local cohorts of 8x8 samples preserve coherent texture fragments.
+        # At most 36 SMIL transforms replace up to 1,672 individual timelines.
+        groups = {}
+        for point in pixels:
+            col, row = point[:2]
+            groups.setdefault((col//TILE, row//TILE), []).append(point)
+        for (gx, gy), members in sorted(groups.items()):
+            tx = x0+(gx*TILE+TILE/2)*step
+            ty = y0+(gy*TILE+TILE/2)*step
+            rng = random.Random(1709+gy*(GRID//TILE)+gx)
             angle = rng.uniform(0, math.tau)
-            distance = math.sqrt(rng.random())*(portrait/2-radius-1)
+            distance = math.sqrt(rng.random())*portrait*.30
             sx, sy = cx+math.cos(angle)*distance, cy+math.sin(angle)*distance
-            if math.hypot(sx-x, sy-y) < step:
+            if math.hypot(sx-tx, sy-ty) < step*2:
                 sx, sy = 2*cx-sx, 2*cy-sy
-            dx, dy = sx-x, sy-y
+            if math.hypot(sx-tx, sy-ty) < step*2:
+                sx, sy = tx-step*3, ty
+            dx, dy = sx-tx, sy-ty
             delay, dur = rng.uniform(0,.31), rng.uniform(.92,1.28)
-            p.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" fill="{color}" opacity="{a/255:.3f}" transform="translate({dx:.2f} {dy:.2f})"><animateTransform attributeName="transform" type="translate" from="{dx:.2f} {dy:.2f}" to="0 0" begin="{delay:.3f}s" dur="{dur:.3f}s" calcMode="spline" keyTimes="0;1" keySplines=".2 .75 .25 1" fill="freeze"/></circle>')
+            p.append(f'<g transform="translate({dx:.2f} {dy:.2f})"><animateTransform attributeName="transform" type="translate" from="{dx:.2f} {dy:.2f}" to="0 0" begin="{delay:.3f}s" dur="{dur:.3f}s" calcMode="spline" keyTimes="0;1" keySplines=".2 .75 .25 1" fill="freeze"/>')
+            p.append("".join(circle(point) for point in members))
+            p.append("</g>")
         p.append("</g>")
     left = x0+portrait+(14 if compact else 32)
     right = width-inset

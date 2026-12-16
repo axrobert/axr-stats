@@ -23,7 +23,8 @@ def png(size=(32, 32), rgba=(34, 115, 212, 255)):
 class AvatarTests(unittest.TestCase):
     def test_sample_and_bounds(self):
         dots = avatar.sample_avatar(png())
-        self.assertGreater(len(dots), 400)
+        self.assertEqual(avatar.GRID, 48)
+        self.assertEqual(len(dots), 1672)
         self.assertLessEqual(len(dots), avatar.GRID**2)
         self.assertTrue(all(p[2:] == ("#2273d4", 255) for p in dots))
         for data in (b"not an image", png((1025, 1)), png(rgba=(0,0,0,0)), b"x"*(avatar.MAX_AVATAR_BYTES+1)):
@@ -57,6 +58,8 @@ class AvatarTests(unittest.TestCase):
                 self.assertLess(len(animated.encode("utf-8")), 250_000)
                 self.assertNotIn("<animate", static)
                 self.assertIn("<animateTransform", animated)
+                self.assertLessEqual(animated.count("<animateTransform"), 36)
+                self.assertEqual(animated.count("<circle "), len(dots)*2)
                 self.assertEqual(animated, avatar.render(s, dots, theme, True, compact))
                 def final(svg):
                     root = ET.fromstring(svg)
@@ -65,6 +68,17 @@ class AvatarTests(unittest.TestCase):
                 self.assertEqual(len(final(static)), len(dots))
         with self.assertRaises(ValueError):
             avatar.render(s, [(0,0,"url(https://example.com)",255)], "dark")
+
+    def test_dense_semitransparent_avatar_stays_under_cap(self):
+        dots = tuple((x, y, f"#{(i*7919)%0x1000000:06x}", 128)
+                     for i, (x, y, _, _) in enumerate(avatar.fixture_pixels()))
+        self.assertEqual(len(dots), 1672)
+        s = {"login": "axrobert", "demo": False}
+        for theme in motion.PALETTES:
+            for compact in (False, True):
+                svg = avatar.render(s, dots, theme, True, compact)
+                self.assertLess(len(svg.encode("utf-8")), 250_000)
+                motion.validate(svg)
 
     def test_full_generation(self):
         now = dt.datetime(2026,12,15,12,tzinfo=dt.timezone.utc)

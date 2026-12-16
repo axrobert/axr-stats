@@ -49,6 +49,8 @@ try {
     const root = document.documentElement;
     root.pauseAnimations();
     const particle = document.querySelector("#portrait-motion circle");
+    if (document.querySelectorAll("#portrait-final circle").length !== 1672) throw new Error("Expected 48x48 circular sample");
+    if (document.querySelectorAll("#portrait-motion animateTransform").length > 36) throw new Error("Too many animation timelines");
     const end = document.querySelector("#portrait-final circle");
     const at = async (time) => {
       root.setCurrentTime(time);
