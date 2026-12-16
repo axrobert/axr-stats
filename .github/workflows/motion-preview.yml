@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'src/motion.py'
+      - 'scripts/motion_gallery.py'
+      - 'tests/test_motion_gallery.py'
       - 'src/motion_composition.py'
       - 'tests/test_motion_composition.py'
       - 'src/motion_identity.py'
@@ -10,6 +12,15 @@ on:
       - 'src/motion_calendar.py'
       - 'tests/test_motion_calendar.py'
       - 'tests/test_motion.py'
+      - 'tests/motion_browser.mjs'
+      - 'examples/motion-fixture.json'
+      - '.github/workflows/motion-preview.yml'
+  push:
+    branches: [feat/profile-motion-engine-v01]
+    paths:
+      - 'src/motion*.py'
+      - 'scripts/motion_gallery.py'
+      - 'tests/test_motion*.py'
       - 'tests/motion_browser.mjs'
       - 'examples/motion-fixture.json'
       - '.github/workflows/motion-preview.yml'
@@ -59,6 +70,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python src/motion.py --login axrobert --commit-terrain --identity --composition --output motion-real-graphql
+      - name: Build verified gallery manifest
+        run: python scripts/motion_gallery.py pack motion-real-graphql
       - name: Upload GraphQL preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -76,3 +89,43 @@ jobs:
             motion-screenshots/
           retention-days: 7
           if-no-files-found: warn
+
+  publish-gallery:
+    needs: preview
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/profile-motion-engine-v01' && github.repository == 'axrobert/axr-stats'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    concurrency:
+      group: axr-motion-gallery
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: preview/axr-motion
+          path: gallery
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: axr-motion-real-graphql
+          path: verified
+      - name: Validate exact current-run artifact and publish only preview files
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest=$(git -C gallery ls-remote origin refs/heads/feat/profile-motion-engine-v01 | cut -f1)
+          if [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "Superseded run; preserving the current gallery."
+            exit 0
+          fi
+          python source/scripts/motion_gallery.py publish verified gallery/preview
+          git -C gallery add -- preview/README.md preview/index.html preview/assets
+          if git -C gallery diff --cached --quiet; then exit 0; fi
+          git -C gallery config user.name "github-actions[bot]"
+          git -C gallery config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C gallery commit -m "preview: sync verified motion gallery"
+          git -C gallery push origin HEAD:refs/heads/preview/axr-motion

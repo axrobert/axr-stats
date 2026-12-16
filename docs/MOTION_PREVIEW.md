@@ -75,3 +75,18 @@ will fail the GraphQL step, but the earlier REST artifact remains available.
 ## v0.3 — typographic identity experiment
 
 Use `--identity` to add four standalone SVGs. The AXR wordmark has finite scan-line and underline motion; other logins use their own text. Static variants retain the wordmark. Avatar sampling and automatic gallery synchronization are not implemented in this increment. The experimental gallery is on branch `preview/axr-motion`.
+
+## v0.3.2 — responsive composition and gallery publication
+
+The composition now has a separate 360-unit compact view selected below 480px,
+with 620-unit wide rendering elsewhere. Both use full-width images, clearer
+metrics, three recent projects, weekly guides and finite, reduced-motion-safe
+animation. There are 24 SVG variants with every module enabled.
+
+A push-only job on the exact trusted development branch publishes the validated
+real artifact to `preview/axr-motion`. It has a separate write permission,
+checks run/commit provenance and SHA-256 for every SVG, refuses demo data, and
+never writes to main or to the profile repository. PR runs remain read-only.
+Automatic refresh is tied to development pushes for now; no scheduled polling
+is installed on the default branch. Actual GitHub media selection still needs
+browser verification; direct compact and static links are provided.

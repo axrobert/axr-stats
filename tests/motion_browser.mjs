@@ -7,16 +7,18 @@ await mkdir("motion-screenshots", { recursive: true });
 try {
   for (const colorScheme of ["light", "dark"]) {
     for (const reducedMotion of ["no-preference", "reduce"]) {
-      for (const width of [360, 800]) {
+      for (const width of [320, 480, 800, 1280]) {
         const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion });
         await page.goto("http://127.0.0.1:8766/preview.html");
         const images = page.locator("picture img");
         assert.equal(await images.count(), 5);
-        await page.waitForFunction(() => Array.from(document.images).every(i => i.complete && i.naturalWidth === 620));
+        await page.waitForFunction(() => Array.from(document.images).every(i => i.complete && i.naturalWidth > 0));
         for (const [index, name] of ["composition", "identity", "atlas", "activity", "terrain"].entries()) {
           const image = images.nth(index);
-          const expected = name + "-" + colorScheme + (reducedMotion === "reduce" ? "-static" : "") + ".svg";
-          assert.ok((await image.evaluate(i => i.currentSrc)).endsWith(expected));
+          const variant = name === "composition" && width <= 480 ? "composition-compact" : name;
+          const expected = variant + "-" + colorScheme + (reducedMotion === "reduce" ? "-static" : "") + ".svg";
+          assert.ok((await image.evaluate(i => i.currentSrc)).endsWith(expected), expected);
+          assert.equal(await image.evaluate(i => i.naturalWidth), variant === "composition-compact" ? 360 : 620);
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         const geometry = await images.first().evaluate(i => ({ image: i.getBoundingClientRect().width, main: document.querySelector("main").getBoundingClientRect().width }));
@@ -25,6 +27,20 @@ try {
         await page.close();
       }
     }
+  }
+  // Check the actual SVG text bounds at its native logical resolution.
+  for (const name of ["composition-dark-static.svg", "composition-compact-dark-static.svg"]) {
+    const page = await browser.newPage();
+    await page.goto("http://127.0.0.1:8766/" + name);
+    const bad = await page.evaluate(() => {
+      const box = document.documentElement.viewBox.baseVal;
+      return Array.from(document.querySelectorAll("text")).filter(t => {
+        const b = t.getBBox();
+        return b.x < -.5 || b.y < -.5 || b.x+b.width > box.width+.5 || b.y+b.height > box.height+.5;
+      }).map(t => t.textContent);
+    });
+    assert.deepEqual(bad, [], name);
+    await page.close();
   }
   // In an SVG document, finite SMIL animation must really change a data-driven
   // overlay; static files must not contain animation elements at all.

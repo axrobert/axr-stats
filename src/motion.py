@@ -286,8 +286,15 @@ def validate(svg):
 def preview_html(include_terrain=False, include_identity=False, include_composition=False):
     pictures = []
     for card in (("composition",) if include_composition else ()) + (("identity",) if include_identity else ()) + (("atlas", "activity", "terrain") if include_terrain else ("atlas", "activity")):
+        mobile = ""
+        if card == "composition":
+            mobile = '''<source media="(max-width: 480px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="composition-compact-dark-static.svg">
+<source media="(max-width: 480px) and (prefers-reduced-motion: reduce)" srcset="composition-compact-light-static.svg">
+<source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="composition-compact-dark.svg">
+<source media="(max-width: 480px)" srcset="composition-compact-light.svg">
+'''
         pictures.append(f'''<picture>
-<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{card}-dark-static.svg">
+{mobile}<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{card}-dark-static.svg">
 <source media="(prefers-reduced-motion: reduce)" srcset="{card}-light-static.svg">
 <source media="(prefers-color-scheme: dark)" srcset="{card}-dark.svg">
 <img src="{card}-light.svg" alt="AXR {card}, public GitHub data" width="100%">
@@ -337,6 +344,10 @@ def generate(s, calendar=None, identity_enabled=False, composition_enabled=False
                 svg = composition(s, calendar, theme, animated)
                 validate(svg)
                 output[name] = svg
+                compact_name = f"composition-compact-{theme}" + ("" if animated else "-static") + ".svg"
+                compact_svg = composition(s, calendar, theme, animated, compact=True)
+                validate(compact_svg)
+                output[compact_name] = compact_svg
     output["preview.html"] = preview_html(calendar is not None, identity_enabled, composition_enabled)
     return output
 
